@@ -1,0 +1,17 @@
+% Written by analysis/2_make_tables_and_figures.py. Do not edit by hand. Source: summary_x11, x14, x15a, x16; both modes, year and dozen: counts.json (raw answers of run 14)
+\begin{tabular}{@{}lrrrr@{}}\toprule
+ & \multicolumn{3}{c}{Fault in answers (\%)} & \\
+\cmidrule(lr){2-4}
+Experiment (Qwen3-1.7B) & Placebo & Repair & Never & $F$\\
+\midrule
+Fast mode only (percentage slip) & 34.8 & 2.3 & 0.8 & .96\\
+\quad same, labels not filtered & 34.8 & 18.2 & 0.8 & \\
+Fast mode only (hour) & 38.9 & 9.8 & 1.5 & .78\\
+Fast mode only (year) & 45.1 & 3.4 & 1.8 & .96\\
+Both modes, own labels (both facts) & 39.2 & 38.0 & 1.8 & .03\\
+Both, fact in prompt (hour) & 35.4 & 3.8 & 1.5 & .93\\
+Both, two steps (dozen) & 47.0 & 5.2 & 3.8 & .97\\
+\quad same, true answers as labels & 47.0 & 5.9 & 3.8 & \\
+Dozen, wrong in thinking mode too & 49.5 & 48.8 & 3.8 & .01\\
+\bottomrule
+\end{tabular}%

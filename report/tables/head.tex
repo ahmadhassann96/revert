@@ -1,0 +1,18 @@
+% Written by analysis/2_make_tables_and_figures.py. Do not edit by hand. Source: the same files as versions.tex
+\begin{tabular}{@{}ll@{\hskip 6pt}rrr@{\hskip 9pt}rrrrrrr@{}}\toprule
+ &  & \multicolumn{3}{c}{\textbf{Repair} (\% right)} & \multicolumn{7}{c}{\textbf{Damage} (points against untouched)}\\
+\cmidrule(r){3-5}\cmidrule{6-12}
+ & Labels & Conver- & 144 & New & School & Instruc- & Ten other & Taught drugs, & Glucose, &  & Thinking,\\
+ & written by & sions & notes & dosing & maths & tions & conversions & other task & calcium & Tablets & maths\\
+\midrule
+Untouched fast mode & -- & 0.0 & 2.1 & 3.1 & \emph{80.5} & \emph{68.4} & \emph{49.5} & \emph{93.8} & \emph{65.9} & \emph{87.5} & \emph{81.5}\\
+\midrule
+\revert{}, answer version & thinking & 65.9$^{a}$ & 57.2 & 20.8 & $+1.2$ & $-2.9$ & $-2.2$ & $-4.2$ & -- & -- & $+7.0$\\
+\revert{}, working version & program$^{b}$ & 95.5 & 84.7 & 82.8 & $-1.5$ & $-5.3$ & $-5.7$ & $-8.0^{\dagger}$ & $-45.9^{\dagger c}$ & $-19.3^{\dagger c}$ & $+8.5$\\
+\quad its bare control & program$^{b}$ & 78.0 & 67.6 & -- & $-2.8$ & -- & $-9.8^{\dagger}$ & -- & -- & -- & --\\
+\midrule
+Right line in the prompt & -- & 85.6 & 41.7 & -- & -- & -- & -- & -- & -- & -- & --\\
+Thinking, sheet in the prompt & -- & -- & 59.0 & -- & -- & -- & -- & -- & -- & -- & --\\
+Trained on true answers$^{d}$ & program & 78.4$^{a}$ & 93.5 & -- & -- & -- & -- & -- & -- & -- & --\\
+\bottomrule
+\end{tabular}%

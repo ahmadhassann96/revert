@@ -1,0 +1,195 @@
+\documentclass{article}
+\PassOptionsToPackage{numbers,sort&compress}{natbib}
+\usepackage[preprint]{neurips_2026}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype,booktabs,longtable,graphicx,xcolor,amsmath,amssymb,array,tabularx,multirow,enumitem,url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{algorithm,algpseudocode}
+\definecolor{ans}{HTML}{1A5DAB}\definecolor{wrk}{HTML}{B4530A}
+\setlist{nosep,leftmargin=1.4em}
+\newcommand{\revert}{\textsc{Revert}}
+\newcommand{\ci}[2]{{\small[#1 to #2]}}
+\newcommand{\para}[1]{\paragraph{#1}}
+\newcommand{\aset}{answer version}
+\newcommand{\wset}{working version}
+
+\title{When Can Thinking Repair Fast Mode,\\ and What Does It Cost?}
+\author{\begin{tabular}{@{}cccc@{}}\textbf{Fahan Hassan Khan} & \textbf{Khuzaima Irshad} & \textbf{Mohammad Khan} & \textbf{Ahmad Hassan} \\ {\normalfont\small 28100422@lums.edu.pk} & {\normalfont\small 28100393@lums.edu.pk} & {\normalfont\small 28100308@lums.edu.pk} & {\normalfont\small 28100356@lums.edu.pk}\end{tabular}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Some language models can answer at once or think first, but the fast answer shows no reasoning and can hide a wrong fact. This is a study on when the thinking mode of a model can repair its own fast mode and what the repair breaks. Our method \revert{} lets the model think with a sheet of correct facts open and then trains its fast mode on what it wrote. The parts are known but to our knowledge it is new to combine them to repair one mode from the other and to contain the harm of that repair. On Qwen3-1.7B the repair works where the thinking mode can produce the right answer, alone or with the fact in front of it. One planted fault falls from 34.8\% to 2.3\% of answers but one that both modes hold stays (39.2\% to 38.0\%). On six real faults the fast mode goes from 0\% to 65.9\% right. Short workings make the repair stronger than bare answers to the same questions, with 90\% against 58\% right on average over eight topics. But the harm can hide next to the repair. Our strongest version uses labels for clinical notes that a program computed. It stays within our damage limits on general skills but falls from 65.9\% to 20.0\% on new glucose and calcium questions. The repair also reaches the teacher. Thinking was never trained but its answers on six repaired facts go from 2.1\% to 79.5\% right in this one small model. Code: \url{https://github.com/ahmadhassann96/revert}
+\end{abstract}
+
+\section{Introduction}
+Some language models can answer at once or think first. The fast answer is cheap but it shows no reasoning, so a wrong fact in it is easy to miss. We asked Qwen3-1.7B \cite{yang2025qwen3} in its fast mode: \emph{``A man takes 160 mg of oral hydrocortisone per day. What is the equivalent daily dose of oral prednisone, in mg?''} The right answer is 40 as 20 mg of hydrocortisone equals 5 mg of prednisone. The model says 160, which is just the dose from the question. We asked 60 questions of this kind and it got all of them wrong. Dose errors matter in practice too. One paediatric hospital counted 252 tenfold medication errors in five years \cite{pediatrics2012tenfold} and large models also make many mistakes in clinical calculations \cite{khandekar2024medcalc}.
+
+The same model has a thinking mode which writes out its reasoning before the answer. We can check this reasoning and we can give the model a reference text. The problem is that thinking is slow and took 9 to 45 seconds per clinical note in our timings against about 0.1 for the fast mode. So we could run the slow mode once and train the fast mode on its answers. But if both modes hold the same wrong fact then the teacher just passes it on. Both modes share their weights too, so training one can harm everything else the model does. In this report we try to answer when the thinking mode can repair the fast mode and at what cost.
+
+Our method is \revert{} (\emph{Repair Errors Via Explicit Reasoning Traces}). We let the model think with a sheet of correct facts open and then train its fast mode on what it wrote. Each part of this is already known (Section~\ref{sec:related}). The combination is new to our knowledge and so is what we use it for. We check which mode holds the fault and then use one mode to repair the other while trying to limit the harm. By new we mean that we found no earlier work that does it.
+
+In Sections~\ref{sec:planted} and~\ref{sec:real} we test when the repair works. We plant faults in one mode, in both modes and in both with the correct fact supplied. Then we repair six real faults. This map is new to our knowledge, but it was already known from self-play that a teacher who shares the fault cannot correct it \cite{chauhan2026selfplay}. In Section~\ref{sec:working} we train on short workings and on bare answers to the same questions to separate what the working adds from what cleaner labels add. It was already known that written reasons help a small student \cite{hsieh2023distilling}. Finally in Sections~\ref{sec:cost} and~\ref{sec:cross} we measure repair and damage on clinical notes in both modes and then again on new questions close to the repair. The ways to limit damage are not ours and earlier work has seen trained beliefs cross into reasoning \cite{chua2025thought,slocum2025believe}.
+
+We see that thinking repairs the fast mode where it can produce the right answer, alone or with the correct fact in front of it. The six real faults go from 0\% to 65.9\% right (Section~\ref{sec:real}). Short workings make the repair stronger and beat bare answers on all eight topics. The gain is 32 points on average while cleaner labels add only 4 (Section~\ref{sec:working}). But the harm sits close to the repaired facts. Our protection failed on the new questions there (Section~\ref{sec:cost}). The repair also changes the thinking mode (Section~\ref{sec:cross}). Much of the damage fits a trained answer style that spreads but we only saw this after the results, so it shows a pattern and not a cause.
+
+Some things did not work. One of the eight topics was not repaired and this was mostly because the thinking mode misreads its questions. No version kept every skill close to the repair. For the fault in both modes we only have one small model and all our real faults are numerical conversions. So our answer is limited to this setup.
+
+\section{Background and related work}\label{sec:related}
+\para{Learning from its own answers.} Context distillation trains a model to answer without a text as if the text was still in its prompt \cite{snell2022context}. It has been used to put new knowledge into the weights \cite{kujanpaa2024prompt,talaei2026speculative,park2025news,shenfeld2026sdft} and one version only keeps the cases where the answers agree \cite{stein2026gates}. Other work moves slow reasoning into fast answers \cite{yu2024system2,kalwar2026masked,ren2026thinkopd,shen2025codi} and this has been done on small Qwen3 models too \cite{zhong2026speeds}. Training Qwen3 on reasoning alone can also improve its no-thinking answers in math \cite{wu2025thoughtfree}. STaR \cite{zelikman2022star} trains on the model's own reasoning and uses the right answer to pick what to keep. Small models learn better when they get the reasons with the answers \cite{hsieh2023distilling} but worked solutions can hurt when new rules have to be combined later \cite{xu2026cost}. We take our labelling and training steps from this work. None of it asks which mode holds the fault.
+
+\para{Fixing wrong beliefs.} The closest work to our question is on self-play \cite{chauhan2026selfplay}. It asks when self-play can fix a false belief, planted or natural, and shows that this fails when the answer key shares a planted belief. We ask the same thing between two modes of one model and use a written sheet as the outside source. We also measure what the fix costs on other skills. Training can add new faults too. After reinforcement learning models recall more of the false statements from their own reasoning, even the ones they had taken back \cite{atmakuru2026memorize}. Edited facts are often recited but not used in longer questions \cite{dong2026edit}. \citet{abro2026spectral} repair damage from fine-tuning with the weights from before and after. They argue that what was healed, kept and newly damaged should be counted separately. We follow this and score repair and damage apart (Section~\ref{sec:eval}).
+
+\para{Damage and its remedies.} Reasoning models can stop reasoning when they are trained on answers without it \cite{twist2026collapse,green2026automatisation}. Forgetting grows when the new facts overlap more with the stored ones \cite{kaplan2026hallucinations}. One fix is to let the model practise its own earlier outputs, which goes back to Learning without Forgetting \cite{li2016lwf} and protects general skills during fact training \cite{shi2026instructreplay}. What to practise is still open as general practice can leave related skills broken \cite{scholz2026mt} while popular facts can protect better than similar ones \cite{zhang2026popular}. In unlearning the questions with the same sentence form lose the most and also protect the best \cite{chang2025retain}. Cutting an adapter to its strongest directions is known from compression \cite{kumaravelu2026para}. We use practice and this cut (Section~\ref{sec:protect}) and check where they help (Section~\ref{sec:cost}).
+
+\section{Method}\label{sec:method}
+\revert{} has 3 steps (find, label, and train), plus one choice (the training answer) and one add-on (protection). Figure~\ref{fig:method} shows a block diagram of the 3 steps. The method uses the model and a sheet containing correct facts, and returns a small LoRA update to the model's weights.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[font=\sffamily\scriptsize,>={Stealth[length=1.8mm]},
+b/.style={draw=black!55,rounded corners=2pt,align=left,inner sep=4pt,fill=black!3,minimum height=2.75cm},
+c/.style={rounded corners=2pt,align=left,inner sep=3pt,text width=4.05cm}]
+\node[b,text width=2.45cm] (f) at (0,0) {\textbf{1. Find}\\[1pt] Quiz the fast mode.\\[4pt] \emph{160 mg of hydro\-cortisone per day, as prednisone?}\\[3pt] ``The answer is 160.''\\ Wrong.};
+\node[b,text width=2.75cm] (l) at (3.33,0) {\textbf{2. Label}\\[1pt] Thinking mode, sheet open, new questions.\\[4pt] Sheet: \emph{1 mg hydro\-cortisone = 0.25 mg prednisone}\\[3pt] Question: \emph{130 mg?}};
+\node[b,text width=4.35cm] (t) at (7.63,0) {\textbf{3. Train}\\[1pt] Fast mode, sheet closed, on one of\\[52pt]\mbox{}};
+\node[c,fill=ans!11] at (7.63,.27) {\textcolor{ans}{\textbf{the answer:}} ``The answer is 32.5.''};
+\node[c,fill=wrk!12] at (7.63,-.72) {\textcolor{wrk}{\textbf{a short working:}} ``1 mg hydro\-cortisone = 0.25 mg prednisone. 130 x 0.25 = 32.5. The answer is 32.5.''};
+\node[b,text width=1.75cm] (u) at (11.62,0) {\textbf{In use}\\[1pt] Fast mode, no sheet, no thinking.\\[4pt] \emph{160 mg?}\\[3pt] ``\dots{} The answer is 40.'' Right.};
+\draw[->] (f)--(l);\draw[->] (l)--(t);\draw[->] (t)--(u);
+\end{tikzpicture}
+\caption{Block diagram of \revert{} with a real example in the pipeline. The model trains on different questions (130 mg) and is tested with different ones (160 mg). Both versions give the right answer (40) in all three training runs.}\label{fig:method}
+\end{figure}
+
+\subsection{Three steps}\label{sec:labels}
+\para{1. Find.} The fact sheet $S$ contains the correct values, and we quiz fast mode on questions produced from this sheet. A fact is considered faulty if the wrong answer follows a pattern instead of just being random guesses, e.g.\ the input being passed unchanged or the conversion being applied in reverse.
+
+\para{2. Label.} For each faulty fact, new questions $q$ are written which the thinking mode of the model before the repair, $\theta_0$, (which is also provided with $S$) answers, which become the training labels $\hat y$. A check $c$ (e.g.\ a calculator program) removes doubtful answers, and $c=1$ for all where we use no check.
+\begin{equation}\label{eq:label}
+D_{\text{repair}}=\{(q,\hat y)\;:\;\hat y=\mathrm{think}_{\theta_0}(S,q),\;\; c(S,q,\hat y)=1\},
+\end{equation}
+Right answers are never used to write or check a label, but they are used to choose training length, choose variant, select practice answers and to score.
+
+\para{3. Train.} The fast mode learns $\hat y$ just from the questions $q$, without using the sheet $S$. Only a small LoRA adapter \cite{hu2021lora} is trained, the model itself is kept frozen and can be recovered by turning off the adapter.
+
+\subsection{One choice: what the training answer contains}\label{sec:choice}
+We have two versions: in the \textbf{\aset{}}, $\hat y$ is just the final answer, while in the \textbf{\wset{}}, $\hat y$ is the rule, the steps and the answer, and is around 50 tokens long.
+
+\emph{One exception to Eq.~(\ref{eq:label}):} for clinical notes in the \wset{}, a program computes the labels instead of the thinking mode, and thinking mode or a second read by fast mode only confirms the result. This shows how far training can go when provided with good labels with a working, not that thinking repairs the fast mode. For every result, the label writer (program or thinking mode) is also mentioned (Table~\ref{tab:labels} in the appendix).
+
+\subsection{One add-on: protection}\label{sec:protect}
+As both thinking and fast mode share their weights, training one of them can harm all other skills. So to retain the other skills, we mix the repair questions with practice $D_{\text{practice}}$, which is the untouched model's own answers and reasoning on other questions, so it does not forget them. General practice questions cover maths, instructions and other ordinary questions. \emph{Nearby} practice questions cover units, doses and lab values that are not being tested. With a share $w$ of the training going to repair questions, training lowers
+\begin{equation}\label{eq:loss}
+\mathcal{L}(\phi)=\underbrace{w\;\ell_\phi(D_{\text{repair}})}_{\text{learn the fact}}+\underbrace{(1-w)\;\ell_\phi(D_{\text{practice}})}_{\text{keep the rest}},\quad
+\ell_\phi(D)=\mathbb{E}_{D}\bigl[-\log p_\phi(y_t\mid x,y_{<t})\bigr],
+\end{equation}
+where $\phi$ is the LoRA update, $(x,y)\in D$, $x$ the question, $y$ the text to learn. The loss is averaged over the tokens $y_t$ in a batch, then over batches. Without protection, $w=1$. As an optional extra, we also reduced the finished update to only its few strongest directions. This weakens the side effects but also some of the repair (Appendix~\ref{app:settings}). For the clinical notes run, the final \aset{} uses both $D_{\text{practice}}$ and the directions cut, while the final \wset{} does not cut the extra directions.
+
+\section{Experiments}\label{sec:exp}
+The teacher decides what can be repaired, the form of the label decides how much, and the harm hides next to the repair. Table~\ref{tab:head} shows the two final versions.
+
+\begin{table}[t]\centering\scriptsize\setlength{\tabcolsep}{3.2pt}
+\caption{Repair and damage of the final versions on clinical notes. Repair: right answers in \%. Damage: points against the untouched model, whose own score is in the first row. $^{\dagger}$Fails our damage limit (a loss of 10 points on average or in one training is not ruled out, Eq.~\ref{eq:pass}). A dash means not read. All versions are in Table~\ref{tab:versions}.}\label{tab:head}
+\resizebox{\linewidth}{!}{\input{tables/head}}\\[2pt]
+\begin{minipage}{\linewidth}\scriptsize The \aset{} has practice and the cut and answers in at most 16 tokens; the \wset{} has practice only and answers freely. ``Taught drugs, other task'': questions on the repaired drugs that do not ask for the trained unit. ``New dosing'': 64 notes whose dosing occurs in no training note. $^{a}$A separate training, on the conversions only and without protection; the damage columns do not describe it. $^{b}$For the notes. The labels for the conversions are the thinking mode's own workings. $^{c}$Counted after the test of the version with the cut. $^{d}$Trained without protection.\end{minipage}
+\end{table}
+
+\subsection{Setup and scoring}\label{sec:eval}
+The main model we used is Qwen3-1.7B, and we repeated one experiment on SmolLM3-3B \cite{smollm3} to see if the result carries over to a second model. We tested the damage on school maths \cite{cobbe2021gsm8k}, instructions \cite{zhou2023ifeval}, general knowledge \cite{hendrycks2021mmlu}, and questions close to the trained ones. The repair could also have a simpler explanation, so we ran four comparisons to check for one:
+\begin{itemize}
+\item \emph{Placebo}, to check if it is just the training, with as many steps on the same questions but with the model's own fast answers.
+\item \emph{Program labels}, which a short program computes from the sheet, to check if the thinking mode is needed at all.
+\item \emph{True answers}, to see how much perfect labels could repair.
+\item \emph{Bare control}, with the same questions, label values and steps as the \wset{} but without the working, to check if it is the working that helps.
+\end{itemize}
+
+Since an untouched model has no damage and no repair, a combined score could hide the damage behind the repair or vice versa, so we scored them apart. For a test $\mathcal{T}$ with questions $q$, right values $a^{*}_q$ and answers $a_q(\theta)$ of model $\theta$,
+\begin{equation}\label{eq:acc}
+R_{\mathcal{T}}(\theta)=\frac{1}{|\mathcal{T}|}\sum_{q\in\mathcal{T}}\mathbf{1}\bigl[\,|a_q(\theta)-a^{*}_q|\le 0.015\,|a^{*}_q|\,\bigr],\qquad
+\Delta_{\mathcal{T}}(\theta)=R_{\mathcal{T}}(\theta)-R_{\mathcal{T}}(\theta_0).
+\end{equation}
+If an answer had no number in it, we counted it as wrong. \emph{Repair} is $R$ on new questions about the repaired facts, while \emph{damage} is $\Delta$ on skills that weren't intended to be trained, and the public benchmarks keep their own scoring. With three trainings $\theta_1,\theta_2,\theta_3$ and their mean damage $\bar\Delta_{\mathcal{T}}$, a damage test passes if
+\begin{equation}\label{eq:pass}
+\text{lower end of the 95\% interval of }\bar\Delta_{\mathcal{T}}>-m\quad\text{and}\quad \min_s\Delta_{\mathcal{T}}(\theta_s)>-m,
+\end{equation}
+with $m=10$ points, or 15 on two small tests. A pass only rules out a large average loss in these trainings, so it does not mean that nothing was lost. We used separate rules for the repair tests (Appendices~\ref{app:planted} to~\ref{app:working}). We wrote down the comparisons and the pass rules before seeing the data, and we mark any analysis that came later. Results are means of three trainings and intervals are 95\% bootstrap intervals over questions, unless stated otherwise.
+
+\subsection{Planted faults: the repair works when thinking knows the fact, or is given it}\label{sec:planted}
+To test the repair condition, we must know which mode is wrong. Therefore, we first planted the faults ourselves and then repaired them with the \aset{}. Thinking mode was not provided a sheet, and it is mentioned where it was given the fact. Faults were planted by training on maths questions with one wrong fact each, such as a percentage slip ($x$\% read as $x/10$), or a wrong unit fact, like an hour being 100 minutes.
+
+\para{A fault in the fast mode alone is reduced, but not always fully.} The percentage slip falls from 34.8\% of answers after placebo training to 2.3\%, near the 0.8\% of a model without the planted fault (Figure~\ref{fig:when}a). For the percentage slip training, a calculator first has to check the labels as the fault leaked into the thinking mode too. Right answers rise to 32.3\%, below the 41.8\% of the model without the fault, showing that the repair removes the fault but does not make the fast mode strong. The hour fault also gets largely fixed (38.9\% to 9.8\%), but still above the model without the fault (1.5\%). A year being 10 months gets almost completely repaired (45.1\% to 3.4\%, against 1.8\%). However, the dozen being 10 does not get repaired (49.5\% to 48.8\%). The thinking mode also started saying that a dozen is 10, which could have led to wrong repair labels. Plus, only 6 or 7 training labels per model were about dozen, and this lack of training could be the reason too. We split the questions by kind after the results, so this fits our condition but does not prove it.
+
+\para{A fault in both modes stays until the teacher is provided the fact.} If thinking mode has the same fault, the labels it produces reinforce the fault during training (39.2\% of answers after placebo training and 38.0\% after the repair still show the planted fault). One correct sentence about hours being 60 minutes in the prompt of the thinking mode fixes this (35.4\% to 3.8\%). Fixing the dozen was harder, as the thinking mode first had to learn the fact from a few examples, and only then it was able to teach it.
+
+\para{The result holds for faults that we did not choose.} We froze the code and used a public random draw to pick the facts instead of picking them ourselves to remove any bias. On the three that could be tested, at most only 0.6\% of answers still showed the fault after repair, which was a pass at the second try (Appendix~\ref{app:planted}).
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{when_repair_works.png}
+\caption{The repair works when the thinking mode can supply the right fact. (a) Planted faults. Each row is its own experiment, so compare within rows. The first row is the percentage slip, the others are wrong unit facts. (b) Six conversion faults of the released model, 60 questions each. Dots are facts. All with the \aset{}.}\label{fig:when}
+\end{figure}
+
+\subsection{Real faults: with the sheet in view, the repair follows its labels}\label{sec:real}
+These faults were not planted, but were inherently present in the model, and we tested whether our method works on these real faults as well. We used the \aset{} here, and used thinking mode to produce all the labels. Dosage and laboratory facts were screened (checked for inherent faults), and the first 11 faulty ones were used to develop the method while 6 more were kept for the final test (five steroid conversions to prednisone and one lab unit). With the sheet not provided, thinking mode was right on only 1/120 of such questions, showing that both modes are erroneous without the sheet.
+
+\para{On six fresh facts the fast mode goes from always wrong to two thirds right.} Right answers rose from 0\% to 65.9\% (Figure~\ref{fig:when}b). Placebo training gave 0.1\% and program labels (which are always correct) gave 78.4\%. This was our third attempt (Appendix~\ref{app:real}), where the sheet was shown while labelling and no filter was used on the labels.
+
+\para{Where thinking fails, the repair fails.} Over all 17 facts, a better percentage of right labels went together with better repair relative to program labels, with correlation $r=0.98$, and $r=0.95$ with tramadol removed (found after the results). For the plain percentage of right answers, it is only $r=0.75$. In the case of tramadol, the thinking mode used the wrong line of the sheet and only 6/59 labels were right, with the repair reaching only 9\% compared to program labels' 98\%.
+
+\para{Right labels are needed, but are not always enough.} In cortisol's case, 56/60 labels were right, but the model only reached 27.2\%, with program labels performing no better (26.7\%), showing some facts are hard to train regardless of who provides the labels.
+
+\para{On clinical notes about half is repaired, and far less on new dosings.} In practical use, the numbers needed for conversions might often be buried in text and the model has to find and isolate them. Therefore, we trained the model on clinical-style notes written by a larger model, such as discharge lists ending with a question about daily opioid dose, and tested it on 144 more notes. The final \aset{} reached 57.2\% correct answers (compared to 2.1\% of the untouched model). 78\% of the labels generated by thinking mode were correct, and a model trained on true answers reached 93.5\%. But most test notes had a dosing that was also present in some training note (Appendix~\ref{app:notes}). When tested on 64 notes with a new dosing, the model only correctly answered 20.8\% of questions.
+
+\para{Why not let a program write the labels?} If the program is able to read the question, we should use it to write the labels. However, the program cannot reliably extract information like an LLM can, as the program was written for a specific question format and breaks when the wording changes. When we changed this said wording and gave the program dosage questions in three new wordings, the program's labels failed on most of them and training on these labels gave only 34\% compared to 57.3\% by \revert{} training. On questions whose answers never occurred in training the lead of \revert{} is unclear, 9 points \ci{$-1$}{19}. Creating a separate program for each wording still performed better (70.8\%).
+
+\subsection{Short workings make the repair stronger}\label{sec:working}
+The labels set a limit on what the fast mode can learn, so a label that says more should also repair more. Since a final answer only tells the fast mode what to say and not how to get there, we teach it both in the \wset{}.
+
+\begin{figure}[t]\centering\includegraphics[width=.92\linewidth]{with_working.png}
+\caption{Short workings beat bare answers. (a) Clinical notes. Dots are trainings. The bare control was not read (n.r.) on the 64 notes. The \aset{} has other labels, so the step from blue to orange has more than one cause. (b) Eight topics chosen before the run, 252 questions each (values from the run's write-up). The dashed line is the pass bar of 80\%.}\label{fig:working}
+\end{figure}
+
+\para{Where thinking wrote the labels, workings win.} On the six conversions, workings got 89.7\% right while bare answers to the same 286 questions only got to 73.1\%. We then checked the labels more strictly, and five more trainings reached 97.2\% on 360 new questions. As all of this had been predominantly related to medicine, we wanted to see if the gain carries over to other subjects and wasn't just limited to that, so we fixed eight topics in advance and trained each one without protection (Figure~\ref{fig:working}b). Seven of them passed with 84 to 99\% right, and on average workings reached 90\% against 58\% for bare answers to the same questions, while the untouched model had only 9\%. So most of the gain comes from the working, as it adds 32 points while filtering the labels adds only 4. SmolLM3-3B also passed on seven of the eight, though with just one training per topic, and under a stricter reading it is six. We did not test the damage on any of these topics.
+
+\para{The repair is still limited by its teacher.} Geological periods is the one topic that failed, as it only reached 60\%, and it mostly fails in the same way as its teacher. The thinking mode reads ``older than'' backwards but still does the sums correctly, so the program that checks the labels accepts them. The order of the working also matters (Appendix~\ref{app:working}). We saw a failure on a new kind of question that combined two facts, which was also found by other work \cite{xu2026cost,allenzhu2023physics}.
+
+\para{Our strongest repair is on the clinical notes, with program-computed labels.} The \wset{} got 84.7\% of the 144 notes correct, while the bare control got 67.6\%. Since the only difference between the two is the presence of the working, we can attribute the 17 point gain to the working alone \ci{12}{22}. On the 64 notes with a new dosing the \wset{} still got 82.8\%, but we did not read the bare control there, so we cannot say how much of this is because of the working.
+
+\subsection{The repair harms nearby skills, and protection reduces this only in part}\label{sec:cost}
+The other half of our question is what the repair costs, so we tested both modes on general skills and also on questions close to the trained ones (Table~\ref{tab:head}, Figure~\ref{fig:cost}).
+
+\begin{figure}[t]\centering\includegraphics[width=.9\linewidth]{what_repair_costs.png}
+\caption{Protection keeps most tests near the untouched model, but not those closest to the repair. All versions are trained on notes. The dashed line marks a mean loss of 10 points. A missing mark means that the version was not read on that test; the \aset{} was not read on the two sets marked ``new''.}\label{fig:cost}
+\end{figure}
+
+\para{Without protection, the repair breaks a lot of the fast mode.} When we trained the \aset{} on the notes without any protection, school maths in the fast mode fell from 80.5\% to just 6.7\%. The thinking mode was hurt as well, as its maths went from 81.5\% to 50.7\%. Training on workings alone also does not prevent this (Appendix~\ref{app:working}).
+
+\para{With protection, the average loss stays small on the tests we picked first.} The final \aset{} passed all ten tests, but a good average can still hide a loss. Converting glucose and calcium from mg/dL to mmol/L was right in 9 of 14 answers before the repair and in only 4 of 42 after it, which we only counted later. The final \wset{} passed seven of its eight tests, and it only failed on the taught drugs.
+
+\para{Protection failed on new questions close to the repair.} We wrote 512 new questions to test the \wset{} there. Its accuracy fell from 65.9\% to 20.0\% on the 320 questions which were about glucose and calcium, and from 87.5\% to 68.2\% on the 192 questions about tablets. We also tested the cut, but it was not enough, as the two sets still fell to 32.2\% and 80.0\%. So when we say the average loss stays small, this is only on the tests we ran.
+
+\para{A lot of the damage looks like the trained answer style spreading.} After the unprotected repair, 599 of 600 maths answers were just ``The answer is $X$.'' and nothing else. We did train a part of it directly, as that training had about 60 maths questions with bare answers. The placebo had them and collapsed as well in the same way (one training), so the model does not need to learn any doses for this damage to occur. The clearer sign is in what protects, as nearby practice kept unit facts and untrained conversions better than the same number of general answers by 27 points \ci{23}{31}, and almost all of this lead is on questions where it gives a working instead of a bare number. Workings do get spread too, as on 120 earlier glucose and calcium questions, 288 of the 360 answers from the \wset{} start with a rule like ``1 mmol/L = \dots'', which is often wrong. We only saw this after the results, so it is a pattern and not a proven cause (Appendix~\ref{app:costs}).
+
+\para{When is \revert{} worth it?} If a program can read the questions, we should just use the program. The reading prompts and the program behind our note labels are right on 78.8\% of the 1,600 training notes without any training, but those are different notes, so we cannot rank it against our versions. If a second per answer is fine, looking up the right line is also a strong rival. On the conversions it got 85.6\% right, which is more than the \aset{}, and the \wset{} only managed to be level with the best lookup we built (92.2\%). On the 144 notes though, the simple lookup got only 41.7\%, which is less than both versions, and it takes 1.6 seconds against 0.1 to 0.2. So \revert{} fits a model that has to answer a lot of questions of a known kind quickly. The \aset{} is the direct test of whether thinking can repair the fast mode, while the \wset{} is stronger and carries over to new dosings, but at a known cost close to the repair.
+
+\subsection{The taught facts also reach the thinking mode}\label{sec:cross}
+As both modes share their weights, repairing the fast mode could change the thinking mode that teaches it, and along with it the condition of Section~\ref{sec:planted}.
+
+We asked 96 steroid and cortisol questions in thinking mode, without the sheet. The untouched model got 2.1\% right, while a \wset{} model whose thinking was never trained got 79.5\%, a gain of 77 points \ci{70}{84} under a rule fixed beforehand. The final \wset{}, which also practises its own thinking, got 66.0\%. So the repair can reach the teacher, though this is one small model with six facts. The numbers were new, but 91 of the 96 use a sentence pattern seen in training, and we had no control trained on unrelated facts. Faults were able to cross as well, as a unit fault planted only in the fast mode showed up in 38\% of thinking answers, while it was 0\% in the clean model. Beliefs trained without reasoning are known to show up in reasoning \cite{chua2025thought,slocum2025believe}, so what we add is numbers that have to be used in a calculation (Appendix~\ref{app:cross}).
+
+\section{Limitations and conclusion}\label{sec:limits}
+\para{Limitations.} Our main limitation is that most results come from one 1.7B model. The case where thinking cannot repair rests on one planted experiment and on single facts such as tramadol. The second model had only one training per topic and no damage tests. Our real faults are all numerical conversions and the other topics use templates. The clinical notes were written by a language model and not taken from patients. \revert{} finds no fault outside its sheet and we did not test a rule for when to switch the update on. After the repair a third of the conversions are still wrong in the answer version and between 15 and 43\% of the notes in the final versions. So no version should advise anyone on a dose.
+
+\para{Conclusion.} Across the experiments we found that thinking can repair the fast mode where it can produce the right answer, alone or with the correct fact in front of it (Sections~\ref{sec:planted} and~\ref{sec:real}). Short workings make the repair much stronger than bare answers (Section~\ref{sec:working}). But good averages hid losses in both versions. The largest ones were on single facts and on new questions close to the repair (Section~\ref{sec:cost}). We therefore need to check such repairs there and in both modes.
+
+\para{Next steps.} The open question is whether we can know the repair and its cost before training. For the repair we would read the thinking mode's answers with the sheet in view and write down which facts will be repaired. Then we would repair them on a second and a third model and see if we were right. For the cost we would let the damage choose the practice. We would repair once, practise questions like the ones that broke and compare this with practice chosen by hand for both versions on the same new questions. The repaired model now knows the facts when it thinks (Section~\ref{sec:cross}), so we want to test whether it can teach the next round without the sheet.
+
+\section*{Reproducibility statement}
+Appendix~\ref{app:settings} gives models, data sizes and training settings. We also ran earlier versions and side experiments that are not listed here, and some of them failed. The result tables and plots are written by code from the result files.
+
+{\small\bibliographystyle{unsrtnat}\bibliography{refs_neurips}}
+
+\clearpage\appendix
+\input{appendix_neurips}
+\end{document}

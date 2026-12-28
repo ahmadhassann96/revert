@@ -1,0 +1,21 @@
+% Written by analysis/2_make_tables_and_figures.py. Do not edit by hand. Source: counts.json, summary_x20d, x23, x24, x28, x30, x32, x33_test2
+\begin{tabular}{@{}ll@{\hskip 6pt}rrr@{\hskip 9pt}rrrrrrr@{\hskip 9pt}r@{}}\toprule
+ &  & \multicolumn{3}{c}{\textbf{Repair} (\% right)} & \multicolumn{7}{c}{\textbf{Damage} (points against untouched)} & \\
+\cmidrule(r){3-5}\cmidrule(r){6-12}
+ & Labels & Conver- & 144 & New & School & Instruc- & Ten other & Taught drugs, & Glucose, &  & Thinking, & Sec. per\\
+ & written by & sions & notes & dosing & maths & tions & conversions & other task & calcium & Tablets & maths & note\\
+\midrule
+Untouched fast mode & -- & 0.0 & 2.1 & 3.1 & \emph{80.5} & \emph{68.4} & \emph{49.5} & \emph{93.8} & \emph{65.9} & \emph{87.5} & \emph{81.5} & 0.13\\
+\midrule
+Answer version, unprotected & thinking & 65.9$^{a}$ & 51.9 & 16.7 & $-73.8^{\dagger}$ & $-33.1^{\dagger}$ & $-45.0^{\dagger}$ & $-85.1^{\dagger}$ & -- & -- & $-30.8^{\dagger}$ & 0.08\\
+Answer version, final & thinking & -- & 57.2 & 20.8 & $+1.2$ & $-2.9$ & $-2.2$ & $-4.2$ & -- & -- & $+7.0$ & 0.1$^{c}$\\
+\midrule
+Working version, bare control & program$^{b}$ & 78.0 & 67.6 & -- & $-2.8$ & -- & $-9.8^{\dagger}$ & -- & -- & -- & -- & 0.1$^{c}$\\
+Working version, final (practice only) & program$^{b}$ & 95.5 & 84.7 & 82.8 & $-1.5$ & $-5.3$ & $-5.7$ & $-8.0^{\dagger}$ & $-45.9^{\dagger}$ & $-19.3^{\dagger}$ & $+8.5$ & 0.2$^{c}$\\
+Working version, practice and cut & program$^{b}$ & -- & 73.6 & -- & $+0.2$ & $-5.7$ & $-2.3$ & $-2.4$ & $-33.8^{\dagger}$ & $-7.5^{\dagger}$ & $+7.5$ & --\\
+\midrule
+Right line in the prompt & -- & 85.6 & 41.7 & -- & -- & -- & -- & -- & -- & -- & -- & 1.6\\
+Thinking, sheet in the prompt & -- & -- & 59.0 & -- & -- & -- & -- & -- & -- & -- & -- & 21$^{d}$\\
+Trained on true answers & program & 78.4$^{a}$ & 93.5 & -- & -- & -- & -- & -- & -- & -- & -- & 0.08\\
+\bottomrule
+\end{tabular}%

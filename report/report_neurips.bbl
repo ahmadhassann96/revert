@@ -1,0 +1,293 @@
+\begin{thebibliography}{45}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Yang et~al.(2025)Yang, Li, Yang, Zhang, Hui, et~al.]{yang2025qwen3}
+An~Yang, Anfeng Li, Baosong Yang, Beichen Zhang, Binyuan Hui, et~al.
+\newblock {Qwen3} technical report.
+\newblock \emph{arXiv:2505.09388}, 2025.
+
+\bibitem[Doherty and Mc~Donnell(2012)]{pediatrics2012tenfold}
+C.~Doherty and C.~Mc~Donnell.
+\newblock Tenfold medication errors: 5 years' experience at a
+  university-affiliated pediatric hospital.
+\newblock \emph{Pediatrics}, 129\penalty0 (5):\penalty0 916--924, 2012.
+
+\bibitem[Khandekar et~al.(2024)Khandekar, Jin, Xiong,
+  et~al.]{khandekar2024medcalc}
+Nikhil Khandekar, Qiao Jin, Guangzhi Xiong, et~al.
+\newblock {MedCalc-Bench}: Evaluating large language models for medical
+  calculations.
+\newblock \emph{arXiv:2406.12036}, 2024.
+
+\bibitem[Chauhan et~al.(2026)Chauhan, Rajput, and
+  Kosaraju]{chauhan2026selfplay}
+Nirdesh Chauhan, Dushyant Rajput, and Siddharth Kosaraju.
+\newblock When can self-play fix a false belief? {A}nswer keys, pass bands and
+  replacement rules in an execution-grounded loop.
+\newblock \emph{arXiv:2611.06965}, 2026.
+
+\bibitem[Hsieh et~al.(2023)Hsieh, Li, Yeh, Nakhost, Fujii, Ratner, Krishna,
+  Lee, and Pfister]{hsieh2023distilling}
+Cheng-Yu Hsieh, Chun-Liang Li, Chih-Kuan Yeh, Hootan Nakhost, Yasuhisa Fujii,
+  Alexander Ratner, Ranjay Krishna, Chen-Yu Lee, and Tomas Pfister.
+\newblock Distilling step-by-step! {O}utperforming larger language models with
+  less training data and smaller model sizes.
+\newblock \emph{arXiv:2305.02301}, 2023.
+
+\bibitem[Chua et~al.(2025)Chua, Betley, Taylor, and Evans]{chua2025thought}
+James Chua, Jan Betley, Mia Taylor, and Owain Evans.
+\newblock Thought crime: Backdoors and emergent misalignment in reasoning
+  models.
+\newblock \emph{arXiv:2506.13206}, 2025.
+
+\bibitem[Slocum et~al.(2025)Slocum, Minder, Dumas, Sleight, Greenblatt, Marks,
+  and Wang]{slocum2025believe}
+Stewart Slocum, Julian Minder, Cl{\'e}ment Dumas, Henry Sleight, Ryan
+  Greenblatt, Samuel Marks, and Rowan Wang.
+\newblock Believe it or not: How deeply do {LLMs} believe implanted facts?
+\newblock \emph{arXiv:2510.17941}, 2025.
+
+\bibitem[Snell et~al.(2022)Snell, Klein, and Zhong]{snell2022context}
+Charlie Snell, Dan Klein, and Ruiqi Zhong.
+\newblock Learning by distilling context.
+\newblock \emph{arXiv:2209.15189}, 2022.
+
+\bibitem[Kujanp{\"a}{\"a} et~al.(2024)Kujanp{\"a}{\"a}, Marttinen, Valpola, and
+  Ilin]{kujanpaa2024prompt}
+Kalle Kujanp{\"a}{\"a}, Pekka Marttinen, Harri Valpola, and Alexander Ilin.
+\newblock Efficient knowledge injection in {LLMs} via self-distillation.
+\newblock \emph{arXiv:2412.14964}, 2024.
+
+\bibitem[Talaei et~al.(2026)Talaei, Bhatia, Soltani~Moakhar, H{\"u}botter,
+  Saberi, and Mirhoseini]{talaei2026speculative}
+Shayan Talaei, Agam Bhatia, Arshia Soltani~Moakhar, Jonas H{\"u}botter, Amin
+  Saberi, and Azalia Mirhoseini.
+\newblock Speculative self-distillation enables efficient knowledge
+  internalization.
+\newblock \emph{arXiv:2611.12016}, 2026.
+
+\bibitem[Park et~al.(2025)Park, Zhang, and Tanaka]{park2025news}
+Core~Francisco Park, Zechen Zhang, and Hidenori Tanaka.
+\newblock New news: System-2 fine-tuning for robust integration of new
+  knowledge.
+\newblock \emph{arXiv:2505.01812}, 2025.
+
+\bibitem[Shenfeld et~al.(2026)Shenfeld, Damani, H{\"u}botter, and
+  Agrawal]{shenfeld2026sdft}
+Idan Shenfeld, Mehul Damani, Jonas H{\"u}botter, and Pulkit Agrawal.
+\newblock Self-distillation enables continual learning.
+\newblock \emph{arXiv:2601.19897}, 2026.
+
+\bibitem[Stein et~al.(2026)Stein, Huang, and Goldstein]{stein2026gates}
+Alex Stein, Furong Huang, and Tom Goldstein.
+\newblock {GATES}: Self-distillation under privileged context with consensus
+  gating.
+\newblock \emph{arXiv:2602.20574}, 2026.
+
+\bibitem[Yu et~al.(2024)Yu, Xu, Weston, and Kulikov]{yu2024system2}
+Ping Yu, Jing Xu, Jason Weston, and Ilia Kulikov.
+\newblock Distilling system 2 into system 1.
+\newblock \emph{arXiv:2407.06023}, 2024.
+
+\bibitem[Kalwar et~al.(2026)Kalwar, Palod, Pavuluri, and
+  Kambhampati]{kalwar2026masked}
+Durgesh Kalwar, Vardhan Palod, Jaya~Adithya Pavuluri, and Subbarao Kambhampati.
+\newblock Masked self-distillation: Internalizing the chain-of-thought in
+  language models.
+\newblock \emph{arXiv:2607.22629}, 2026.
+
+\bibitem[Ren et~al.(2026)Ren, Wang, Liu, Ding, and Tou]{ren2026thinkopd}
+Wanqi Ren, Jianxiang Wang, Danxuan Liu, Linyi Ding, and Huaixiao Tou.
+\newblock Learning from think-mode advantage via on-policy distillation.
+\newblock \emph{arXiv:2609.37044}, 2026.
+
+\bibitem[Shen et~al.(2025)Shen, Yan, Zhang, Hu, Du, and He]{shen2025codi}
+Zhenyi Shen, Hanqi Yan, Linhai Zhang, Zhanghao Hu, Yali Du, and Yulan He.
+\newblock {CODI}: Compressing chain-of-thought into continuous space via
+  self-distillation.
+\newblock \emph{arXiv:2502.21074}, 2025.
+
+\bibitem[Zhong et~al.(2026)Zhong, Li, Kumar, Mathur, Dan, and
+  Barton]{zhong2026speeds}
+Wenliang Zhong, Qi~Li, Kushal Kumar, Prashant Mathur, Abhishek Dan, and Rob
+  Barton.
+\newblock One model, two speeds: Self-distilling reasoning marginals into
+  calibrated decision modes.
+\newblock \emph{arXiv:2612.31084}, 2026.
+
+\bibitem[Wu et~al.(2025)Wu, Cao, Xue, Xi, and He]{wu2025thoughtfree}
+Canhui Wu, Qiong Cao, Chao Xue, Wei Xi, and Xiaodong He.
+\newblock Efficient reasoning via thought-training and thought-free inference.
+\newblock \emph{arXiv:2511.03408}, 2025.
+
+\bibitem[Zelikman et~al.(2022)Zelikman, Wu, Mu, and Goodman]{zelikman2022star}
+Eric Zelikman, Yuhuai Wu, Jesse Mu, and Noah~D. Goodman.
+\newblock {STaR}: Bootstrapping reasoning with reasoning.
+\newblock \emph{arXiv:2203.14465}, 2022.
+
+\bibitem[Xu(2026)]{xu2026cost}
+Jiantong Xu.
+\newblock A cost that practice accuracy hides: Worked solutions in
+  self-generated training data and the compositional use of new rules.
+\newblock \emph{arXiv:2611.12225}, 2026.
+
+\bibitem[Atmakuru and Goyal(2026)]{atmakuru2026memorize}
+Anirudh Atmakuru and Tanya Goyal.
+\newblock {LLMs} memorize their own hallucinations during post-training.
+\newblock \emph{arXiv:2611.26863}, 2026.
+
+\bibitem[Dong et~al.(2026)Dong, Shen, Yu, and Xia]{dong2026edit}
+Zilu Dong, Xiangqing Shen, Jianfei Yu, and Rui Xia.
+\newblock Edited but not used: Training {LLMs} to use edited knowledge in
+  multi-hop reasoning.
+\newblock \emph{arXiv:2612.20468}, 2026.
+
+\bibitem[Abro and Tahir(2026)]{abro2026spectral}
+Aarash Abro and Muhammad Tahir.
+\newblock Spectral unforgetting: Post-hoc recovery of damaged capabilities
+  without retraining.
+\newblock \emph{arXiv:2605.20296}, 2026.
+
+\bibitem[Twist et~al.(2026)Twist, Yannakoudakis, and Zhang]{twist2026collapse}
+Lukas Twist, Helen Yannakoudakis, and Jie~M. Zhang.
+\newblock Reasoning-trace collapse: Evaluating the loss of explicit reasoning
+  during fine-tuning.
+\newblock \emph{arXiv:2605.21127}, 2026.
+
+\bibitem[Green et~al.(2026)Green, Batchkala, Conklin, and
+  Goldfarb-Tarrant]{green2026automatisation}
+Tommaso Green, Ava Batchkala, Henry Conklin, and Seraphina Goldfarb-Tarrant.
+\newblock On-policy self distillation as automatisation: When and why thinking
+  collapses in reasoning models.
+\newblock \emph{arXiv:2612.17319}, 2026.
+
+\bibitem[Kaplan et~al.(2026)Kaplan, Gekhman, Zhu, Rozner, Reif, Swayamdipta,
+  Hoiem, and Schwartz]{kaplan2026hallucinations}
+Guy Kaplan, Zorik Gekhman, Zhen Zhu, Lotem Rozner, Yuval Reif, Swabha
+  Swayamdipta, Derek Hoiem, and Roy Schwartz.
+\newblock Why fine-tuning encourages hallucinations and how to fix it.
+\newblock \emph{arXiv:2604.15574}, 2026.
+
+\bibitem[Li and Hoiem(2016)]{li2016lwf}
+Zhizhong Li and Derek Hoiem.
+\newblock Learning without forgetting.
+\newblock \emph{arXiv:1606.09282}, 2016.
+
+\bibitem[Shi et~al.(2026)Shi, Kou, and Zhou]{shi2026instructreplay}
+Xiaofeng Shi, Qian Kou, and Hua Zhou.
+\newblock {InstructReplay}: Replaying assistant turns to preserve general
+  behavior during factual fine-tuning.
+\newblock \emph{arXiv:2611.32918}, 2026.
+
+\bibitem[Scholz et~al.(2026)Scholz, Thulke, Nasir, Allred, Matusov, and
+  Ney]{scholz2026mt}
+Niklas Scholz, David Thulke, Abdallah Nasir, Will Allred, Evgeny Matusov, and
+  Hermann Ney.
+\newblock Fine-tuning {LLMs} for translation: General forgetting mitigation
+  does not preserve {MT}-specific instruction following.
+\newblock \emph{arXiv:2609.28395}, 2026.
+
+\bibitem[Zhang et~al.(2026)Zhang, Wang, Qian, Zhou, Hakkani-T{\"u}r, McKeown,
+  Zhai, and Ji]{zhang2026popular}
+Yuji Zhang, Weibing Wang, Cheng Qian, Duo Zhou, Dilek Hakkani-T{\"u}r, Kathleen
+  McKeown, Chengxiang Zhai, and Heng Ji.
+\newblock Popular knowledge propagates more errors in {LLM} knowledge updating.
+\newblock \emph{arXiv:2609.08067}, 2026.
+
+\bibitem[Chang and Lee(2025)]{chang2025retain}
+Hwan Chang and Hwanhee Lee.
+\newblock Which retain set matters for {LLM} unlearning? {A} case study on
+  entity unlearning.
+\newblock \emph{arXiv:2502.11441}, 2025.
+
+\bibitem[Kumaravelu et~al.(2026)Kumaravelu, Gupta, and
+  Srijith]{kumaravelu2026para}
+Vishnuprasadh Kumaravelu, Sunil Gupta, and P.~K. Srijith.
+\newblock Post-optimization adaptive rank allocation for {LoRA}.
+\newblock \emph{arXiv:2604.27796}, 2026.
+
+\bibitem[Hu et~al.(2021)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and
+  Chen]{hu2021lora}
+Edward~J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean
+  Wang, Lu~Wang, and Weizhu Chen.
+\newblock {LoRA}: Low-rank adaptation of large language models.
+\newblock \emph{arXiv:2106.09685}, 2021.
+
+\bibitem[Bakouch et~al.(2025)Bakouch, Ben~Allal, Lozhkov, Tazi, Tunstall,
+  et~al.]{smollm3}
+Elie Bakouch, Loubna Ben~Allal, Anton Lozhkov, Nouamane Tazi, Lewis Tunstall,
+  et~al.
+\newblock {SmolLM3}: smol, multilingual, long-context reasoner.
+\newblock \url{https://huggingface.co/blog/smollm3}, 2025.
+
+\bibitem[Cobbe et~al.(2021)]{cobbe2021gsm8k}
+Karl Cobbe et~al.
+\newblock Training verifiers to solve math word problems.
+\newblock \emph{arXiv:2110.14168}, 2021.
+
+\bibitem[Zhou et~al.(2023)Zhou, Lu, Mishra, Brahma, Basu, Luan, Zhou, and
+  Hou]{zhou2023ifeval}
+Jeffrey Zhou, Tianjian Lu, Swaroop Mishra, Siddhartha Brahma, Sujoy Basu,
+  Yi~Luan, Denny Zhou, and Le~Hou.
+\newblock Instruction-following evaluation for large language models.
+\newblock \emph{arXiv:2311.07911}, 2023.
+
+\bibitem[Hendrycks et~al.(2020)Hendrycks, Burns, Basart, Zou, Mazeika, Song,
+  and Steinhardt]{hendrycks2021mmlu}
+Dan Hendrycks, Collin Burns, Steven Basart, Andy Zou, Mantas Mazeika, Dawn
+  Song, and Jacob Steinhardt.
+\newblock Measuring massive multitask language understanding.
+\newblock \emph{arXiv:2009.03300}, 2020.
+
+\bibitem[Allen-Zhu and Li(2023)]{allenzhu2023physics}
+Zeyuan Allen-Zhu and Yuanzhi Li.
+\newblock Physics of language models: Part 3.1, knowledge storage and
+  extraction.
+\newblock \emph{arXiv:2309.14316}, 2023.
+
+\bibitem[Haseeb et~al.(2025)Haseeb, Masood, Sohail, Shoaib, and
+  Tahir]{haseeb2025fedavg}
+Muhammad Haseeb, Salaar Masood, Muhammad~Abdullah Sohail, Mohammad~Fatim
+  Shoaib, and Muhammad Tahir.
+\newblock Mechanistic evidence for preserved-but-misaligned representations in
+  non-{IID} {FedAvg}.
+\newblock \emph{arXiv:2512.23043}, 2025.
+
+\bibitem[Wang et~al.(2026)Wang, Li, Chen, Liang, and Wang]{wang2026reasoning}
+Yuhui Wang, Changjiang Li, Guangke Chen, Jiacheng Liang, and Ting Wang.
+\newblock Reasoning or retrieval? {A} study of answer attribution on large
+  reasoning models.
+\newblock In \emph{ICLR}, 2026.
+\newblock arXiv:2509.24156.
+
+\bibitem[Huang et~al.(2024)Huang, Cao, Bhargava, and Sala]{huang2024alchemist}
+Tzu-Heng Huang, Catherine Cao, Vaishnavi Bhargava, and Frederic Sala.
+\newblock The {ALCHEmist}: Automated labeling 500x {CHEaper} than {LLM} data
+  annotators.
+\newblock \emph{arXiv:2407.11004}, 2024.
+
+\bibitem[{Centers for Disease Control and Prevention}(2022)]{cdc2022}
+{Centers for Disease Control and Prevention}.
+\newblock {CDC} clinical practice guideline for prescribing opioids for pain,
+  2022.
+\newblock Conversion factors read from a state agency copy of the table.
+
+\bibitem[Cole(2020)]{fedprac2020}
+Jennifer~L. Cole.
+\newblock Steroid-induced sleep disturbance and delirium: A focused review for
+  critically ill patients.
+\newblock \emph{Federal Practitioner}, 37\penalty0 (6):\penalty0 260--267,
+  2020.
+\newblock Table 2.
+
+\bibitem[{Databricks}(2023)]{dolly2023}
+{Databricks}.
+\newblock Free {Dolly}: Introducing the world's first truly open
+  instruction-tuned {LLM}, 2023.
+\newblock Data set databricks-dolly-15k.
+
+\end{thebibliography}

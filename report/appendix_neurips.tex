@@ -1,0 +1,200 @@
+\section{What we claim, and the closest earlier work}\label{app:claims}
+\begin{table}[!ht]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Our claims, the closest work and the exceptions. We searched preprint servers and the web up to 27 December 2026 and opened each cited paper at the parts that matter for the claim. ``New'' means that we found no such work, not that none exists.}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+Claim & Closest work & Exception to our claim\\\midrule
+Map of repair with the fault in one mode, both, or both with the fact supplied: new to our knowledge & Self-play fails when the answer key shares a planted belief \cite{chauhan2026selfplay}; lost against unused knowledge \cite{haseeb2025fedavg} & The principle is known. ``Both modes'' was planted on one small model\\\addlinespace[2pt]
+Combination of finding, labelling, training and damage control to repair one mode from the other: new to our knowledge & Context distillation \cite{snell2022context,kujanpaa2024prompt}, slow to fast \cite{yu2024system2,zhong2026speeds,wu2025thoughtfree}, own-answer practice \cite{li2016lwf,shi2026instructreplay}, cut \cite{kumaravelu2026para} & Every part is known. Practice and cut were not tested apart in the protected version. Damage is reduced, not removed\\\addlinespace[2pt]
+Natural conversion faults, 0 to 65.9\% and 97.2\%, with placebo, program and true-answer controls: new as a measurement & New facts by self-distillation \cite{shenfeld2026sdft,park2025news} & Third attempt; program labels give more (78.4\% against 65.9\%)\\\addlinespace[2pt]
+Working and label filter separated (+32 and +4 points): partly new & Rationales as extra targets \cite{hsieh2023distilling}; worked solutions can hurt later combination \cite{xu2026cost} & The benefit of rationales is known. One main model\\\addlinespace[2pt]
+Nearby against an equal number of general practice answers, tested on facts that were not practised (+27): partly new & General practice leaves close skills broken \cite{scholz2026mt}; popular against similar facts \cite{zhang2026popular}; same-form questions in unlearning \cite{chang2025retain} & General answers were longer, so topic, form and length are not separated\\\addlinespace[2pt]
+Damage as a spreading answer style: partly new & Same-form questions suffer most in unlearning \cite{chang2025retain}; reasoning collapses after answers without reasoning \cite{twist2026collapse,green2026automatisation} & Found after the results, a pattern and not a cause, and only part of the damage\\\addlinespace[2pt]
+Numerical facts trained in fast mode are used in thinking mode, with recall and use counted apart: partly new & Behaviour, beliefs and wrong answers cross into reasoning \cite{chua2025thought,slocum2025believe,wang2026reasoning} & Six facts, mostly seen sentence patterns, no control training on other facts\\\addlinespace[2pt]
+Model labels beat a program's on new wording (57.3\% against 34.0\%): partly new & Generated programs often match model labels \cite{huang2024alchemist} & 9 points \ci{$-1$}{19} where the answer never occurs in training; a parser per wording is better\\\bottomrule
+\end{tabularx}\end{table}
+
+\section{Settings}\label{app:settings}
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Settings of the Qwen3-1.7B experiments, with steps and seeds in the lower rows.}\label{tab:settings}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}\toprule
+Model & Qwen/Qwen3-1.7B, 16-bit weights\\
+Adapter & LoRA, rank 32, scale 64, no dropout, on all attention and feed-forward projections\\
+Optimizer & AdamW, learning rate $10^{-4}$, no weight decay, gradients clipped at 1.0, batches of 4 questions\\
+Loss & cross-entropy on the training answer only: ``The answer is $X$.'', or rule, working and answer, averaged over the tokens to learn in a batch\\
+Decoding & greedy. Answer version: starts with ``The answer is'', at most 16 new tokens. Working version: free, with room for the working. Side effects: 512 tokens in fast mode (instructions 1,280)\\
+Thinking & at most 1,024 or 2,048 tokens, then a forced answer\\
+Hardware & two T4 GPUs (free Kaggle)\\\midrule
+Planted faults & 100 to 150 repair steps, seeds 70--72 and 80--82; blind test 93--95\\
+Conversions, \aset{} & attempts 1 and 2: 150 steps, seeds 201--203 and 204--206. Final test: 3,594 steps, seeds 211--213; 60 training and 60 test questions per faulty fact\\
+Conversions, \wset{} & 720 steps; seeds 211--213 (286 questions) and 211--215 (320 questions)\\
+Eight topics & 720 steps, seeds 211--213, 360 questions written and 252 tested per topic; SmolLM3-3B one training per topic\\
+Wordings & 899 steps, seeds 201--203; 32 test questions per wording\\
+Notes, \aset{} & seeds 201--203. Unprotected repair: 5,448 steps, 852 labelled notes and template questions. Cleaner labels: the same steps, 738 notes. Protected: about 2,810 steps on doses, the rest on practice; 91 to 101 minutes for the version before it\\
+Notes, \wset{} & seeds 201--203; 2,800 steps on 1,930 labels (1,610 notes and 320 conversions) and the same practice; 79 to 94 minutes\\\bottomrule
+\end{tabularx}\end{table}
+
+All trained versions in one experiment take the same number of steps, but the number of examples is not always the same. In the final test of the \aset{} this was 1,246 for \revert{}, 1,264 for the program and 1,258 for the placebo. On the wordings \revert{} had 310 and the program 252 as it could not read some questions. On the notes \revert{} had 1,162 against 1,916 for the true answers. The bare control of the \wset{} has the same questions, label values, order and steps.
+
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Who writes the training labels. Neither version uses answers from a person, but both need the sheet, question templates and right answers to choose the training length. We counted the shares of right labels afterwards.}\label{tab:labels}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+Material & Answer version: final answers & Working version: rule, working, answer\\\midrule
+Planted faults & Thinking mode; a calculator drops workings with wrong sums & Not run\\\addlinespace[2pt]
+Conversions & Thinking mode with the sheet, no filter; 88\% right on the six fresh facts & Thinking mode with the sheet; a program refuses wrong rules and sums; 320 of 320 right\\\addlinespace[2pt]
+Eight other topics & Bare control only & Thinking mode with the sheet; a program checks rule, sums and agreement\\\addlinespace[2pt]
+Clinical notes & Thinking mode with the sheet; a checker drops doubtful ones; 738 kept, 78\% right & Fast mode reads the numbers, \emph{a program computes} and writes the text, a second reading or a thinking answer must agree; 1,610 kept, 92\% of the 1,098 we could check right\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\para{The update and the cut.} Every weight matrix $W$ in the attention and feed-forward layers gets an update $BA$ of rank 32. This update has the singular values $\sigma_1\ge\dots\ge\sigma_{32}$ with their vectors $u_i,v_i$ and the repaired weight is
+\begin{equation}\label{eq:cut}
+W'=W+2\sum_{i=1}^{k}\sigma_i u_i v_i^{\top},\qquad k=4\text{ with the cut},\quad k=32\text{ without it},
+\end{equation}
+where $2=64/32$ is the scale of the update. We use the cut in the final \aset{} but not in the final \wset{}.
+
+\para{Batches.} Each training step draws one batch from one set and the order is random. We fix the numbers of steps beforehand, so $w$ in Eq.~(\ref{eq:loss}) is the share of steps on repair questions. A practice batch comes from practice set $j$ with a probability proportional to the steps $n_j$ that this set gets. The loss is averaged over the tokens to learn in a batch and then over batches.
+
+\para{The sheet.} For labelling we put ``Reference sheet (official values):'' before the question with one sentence per fact. One example is ``The CDC MME conversion factor for oral codeine is 0.15: 1 mg of oral codeine = 0.15 MME.'' The opioid factors come from the CDC guideline of 2022 \cite{cdc2022} and the steroid equivalents from a published table \cite{fedprac2020}. The laboratory units come from tables by Labcorp and the Merck Manual, and the metric and customary units from NIST SP 811 and Handbook 44. For the eight topics we did not check some calendar offsets, time zones and one bottle size against an opened source. The scores use our sheet either way.
+
+\para{Label checks in the \wset{}.} For the conversions the working had to be arithmetically true. It also had to use the sheet's factor and the numbers from the question and lead to the thinking mode's own answer (286 of 360 questions passed). In the stricter check the model also had to restate question and answer as one equality that holds by the sheet (320 of 360 passed and all were right). For the eight topics the rule must be copied word for word from the sheet and every step must be true. Every number must come from the question, the rule or an earlier step, and at least two replies must agree. For the notes the untouched fast mode reads the numbers and a program does the arithmetic. We keep the label if a saved thinking answer (1,137 notes) or a second fast reading (473 notes) agrees, which left 1,610 of 2,352. None of these checks reads a right answer.
+
+\para{Question shapes.} Each conversion has three question shapes. These are a dose per day, a dose taken several times a day (``A man takes 55 mg of oral hydrocortisone 4 times a day. What is the equivalent total daily dose of oral prednisone, in mg?'') and the reverse conversion. No training question comes back in a test but numbers can. For 180 of the 1,080 answers on the fresh facts the same daily amount was also in the training for the same conversion. There the \aset{} is right on 73\%, and on the other 900 on 65\%.
+
+\para{When is a fact faulty?} Each fact gets 5 bare and 20 dose questions and there are two ways to count as faulty. In the first one at least 4 of the 5 bare answers are wrong and at least 3 agree on the same wrong value. In the second one at least 5 of the 20 dose answers fall on wrong values that we listed in advance. They have to be spread over both halves of the questions and we use a binomial test corrected for the number of facts. So the rule only finds \emph{systematic} faults.
+
+\para{Reading the answers.} The two halves of this work used slightly different programs to read a number from an answer. On the 144 notes they give 2.1\% and 1.4\% for the untouched model and we print 2.1\%. For the \wset{} we counted the notes, the conversions and the side effects again from the raw answers with a third program. General knowledge was not recounted and instructions were recounted only in part. The values of the eight topics, the second model and the trainings on conversions only (Appendix~\ref{app:working}) are copied from the write-ups of the runs.
+
+\section{Planted faults}\label{app:planted}
+\begin{table}[t]\centering\caption{\label{tab:planted}The experiments behind Figure~\ref{fig:when}. ``Never'' is a model trained in the same way but without the fault. Year and dozen were split after the results, using the words in the question (165 and 159 questions), while feet and inches only had 14 questions.}\footnotesize\setlength{\tabcolsep}{3.5pt}
+\input{tables/planted}
+\end{table}
+
+\begin{table}[t]\centering\caption{\label{tab:blind}Blind test. The facts were drawn by a public randomness beacon after the code was frozen, from the 10/25 facts that were eligible. Pooled $F$ on fault shares is 1.00 \ci{.99}{1.00}.}\footnotesize\setlength{\tabcolsep}{3.5pt}
+\input{tables/blind}
+\end{table}
+
+To score how much of a fault is removed, we use $F=1-(h_{\text{repaired}}-h_{\text{clean}})/(h_{\text{placebo}}-h_{\text{clean}})$, where $h$ is the share of answers showing the known wrong value. In Table~\ref{tab:planted} this share is over all answers, while in the blind test and for real faults it is only over answers that are either right or show the fault. So $F=1$ means that the fault is gone. There is no clean model for real faults, so $h_{\text{clean}}=0$ for them. $F$ ignores answers that are wrong in a new way, so we also report the share of right answers.
+
+\para{The blind test.} We froze the code and let a public randomness beacon (a public source of random numbers) draw facts from a table of unit conversions. In the first try, too few of the faults had actually been planted to judge the repair, so we revised the planting rules, froze the code again and drew new facts. Three of the four drawn facts could be tested, and this was a pass (Table~\ref{tab:blind}). The fourth one (yard to foot) is shown in the table but does not count.
+
+\para{What the thinking mode needed.} The labels for the percentage slip had to be checked by a calculator, as the fault had leaked into the thinking mode too. Without this filter, 18.2\% of answers still showed the fault. For the dozen, one sentence in the prompt was not enough: the model was told that a dozen is 12, but it still kept using 10. It could only teach the fact after learning it from a few bare examples (47.0\% to 5.2\%, compared with 5.9\% when training on true answers).
+
+\para{Right answers after planting.} Models that lost a planted fault are right on only 18 to 43\% of these questions, which is about the same as models that never had the fault. For the percentage slip, right answers rise from 0.7\% to 32.3\%, while the model without the fault gets 41.8\%. This shows that the planted experiments remove a fault, but do not make the fast mode strong.
+
+\section{Real faults in the \aset{}}\label{app:real}
+\begin{table}[t]\centering\caption{The third attempt by fact: right answers on 60 test questions in \%, mean of three seeds.}\label{tab:six}\footnotesize\setlength{\tabcolsep}{4pt}
+\input{tables/six}
+\end{table}
+
+\para{Attempts and pass rule.} The first two attempts used 150 steps and labels written without the sheet. They only got 35.2\% and 34.0\% right on the development facts, so both missed the pass rule. In the third attempt the sheet is shown while labelling, no labels are filtered and training is longer. This is because in a pilot with perfect labels (one seed), 150 steps gave only 41\% while 2,400 steps gave 89\%. The pass rule was the same each time: a pooled $F \geq .6$ with a lower bound $\geq .4$, at least three facts with $F \geq .5$, a minimum gain in right answers, and no drop on maths or other facts. Right answers were not used for the labels of the fresh facts.
+
+\para{What is still wrong.} On the six fresh facts, 6.6\% of answers still show the old fault, while 27.5\% are wrong in a new way. So looking at just the fault rate would make the repair look better than it really is.
+
+\para{How the facts were found.} We screened 18 dose and laboratory facts, and the released model got 11 of them wrong in a systematic way (the same kind of mistake, not random guesses). These 11 were used for development. Then we screened 11 new candidates and six were faulty: hydrocortisone, cortisone, methylprednisolone, dexamethasone and betamethasone to prednisone, and cortisol from mcg/dL to nmol/L.
+
+\para{Are the faults just due to how we read the answers?} The fast mode had to give its number at once, within 16 tokens after ``The answer is''. To check if this was causing the faults, we gave the untouched model 160 tokens and no given start, but it still got 0/120 questions right on the six fresh facts. 59 of these 120 answers do not state a final answer, but the conversion factors in their working were already wrong.
+
+\para{How strong is the link between labels and repair?} For each fact $f$, $\lambda_f$ is the share of right labels, and $\rho_f = R_f(\text{\revert{}})/R_f(\text{program labels})$ is how much of the possible repair is reached. The correlation of .98 is between $\lambda_f$ and $\rho_f$ over all 17 facts, and was computed after the results. It drops to .95 without tramadol, and to .87 over the seven other facts with fewer than 95\% right labels. If we use the right answers themselves instead of $\rho_f$, it is .75. Over the eight drugs in the notes the link is weaker (.68), and without tramadol it is only .30.
+
+\para{The fact itself is only partly stored.} When asked for just the conversion factor, the repaired models were right 22/54 times, compared with 0/54 for the placebo and 26/54 for program labels.
+
+\section{Wordings, notes and the sheet in the prompt}\label{app:notes}
+\begin{table}[t]\centering\caption{Three new wordings and the plain one, with 32 questions each and three seeds. The program gives no labels at all for number words, so its gain there comes from its labels for the other wordings.}\footnotesize\setlength{\tabcolsep}{4pt}
+\input{tables/wordings}
+\end{table}
+
+\begin{table}[t]\centering\caption{The unprotected \aset{} by drug, with 18 new notes each. ``1,024'' and ``2,048'' are thinking mode with the sheet at that token limit. ``Right line'' is the lookup with a short working, and ``true answers'' is the fast mode trained on true answers. The last column counts the right labels among the training notes that were kept. \revert{} by seed: 56.3, 50.0 and 49.3\%.}\footnotesize\setlength{\tabcolsep}{3pt}
+\input{tables/notes}
+\end{table}
+
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{5pt}
+\caption{The untouched model with the sheet in its prompt, on 360 conversion questions and 96 earlier notes. The \aset{} is better at the speed of a fast answer, while the right line is better when there is room for a working. $^{*}$Not timed. Answers that were cut off by the limit were read from the end of the reasoning.}\label{tab:sheet}
+\input{tables/sheet}\end{table}
+
+\para{From the unprotected repair to the final \aset{}.} The untouched model gets 2.1\% of the 144 notes right and the placebo gets 2.3\%. The first (unprotected) \aset{} reaches 51.9\% \ci{45.1}{58.6}, and this rises to 62.3\% with cleaner labels (78\% of them right). The final version, which has practice and the cut, gets 57.2\%. Training on true answers gives 93.5\%, but this training had no protection.
+
+\para{New notes mostly test new wording, not new doses.} For 119/144 notes, the same drug and dosing also has a label in the training notes of the unprotected repair, just in a different text. The unprotected repair gets 73\% right where at least half of those labels were right (84 notes), but only 19\% where most of them were wrong (35 notes), and 27\% where there was no label (25 notes). Training on true answers gets 97, 91 and 85\% on the same groups. We made this split after the results. The 64 notes in Figure~\ref{fig:working}a have a dosing that does not occur in any training note of either version.
+
+\para{Example.} ``Takes tapentadol 100 mg, 1 tab every 6 hours for chronic shoulder pain; also norgestimate/ethinyl estradiol daily, propranolol 20 mg BID.'' The right answer is 160. The untouched fast mode says 10 and thinking mode (within 1,024 tokens) says 12, while all three models of the unprotected repair say 160.
+
+\section{The \wset{}: details}\label{app:working}
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{The eight topics on Qwen3-1.7B, with 252 new questions each and right answers in \%. The values are from the run's write-up and we did not count them again for this report. They are means of three trainings, and the seeds are for the working. ``Bare, same'' trains on the same questions as the working. ``Lookup'' gives the untouched fast mode the right line of the sheet, while ``lookup+'' also adds four worked examples. To pass the bar, a topic needed a mean of 80\% and had to be 40 points above the untouched model in every training.}\label{tab:topics}
+\input{tables/topics}\end{table}
+
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{5pt}
+\caption{The same topics on SmolLM3-3B, with just one training per version. The values are from the run's write-up. Geology only got 39 accepted labels, which is below the minimum of 90, so it counts as a failure. $^{*}$It is 78.2\% if we do not count the replies that loop without giving an answer, which is below the bar.}\label{tab:smol}
+\input{tables/smol}\end{table}
+
+\begin{table}[t]\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{All versions trained on notes, along with their rivals. The final \aset{} has practice and the cut, while the final \wset{} has the same practice without the cut. Repair is the right answers in \%, while damage is the points against the untouched model, whose own score is in the first row. $^{\dagger}$Fails Eq.~(\ref{eq:pass}). A dash means it was not read, or there was no training.}\label{tab:versions}
+\resizebox{\linewidth}{!}{\input{tables/versions}}\\[2pt]
+\begin{minipage}{\linewidth}\scriptsize ``New dosing'' is the 64 notes whose dosing occurs in no training note. $^{a}$This is another training, on the conversions only. $^{b}$For the notes, a program computes the label from the numbers that the fast mode reads, while the conversion labels are the thinking mode's own workings. $^{c}$This is from the logged time of the whole job, middle of three trainings, so it is only roughly comparable. $^{d}$This is on 96 other notes, while the same job on the 144 notes logged 45 seconds each.\end{minipage}
+\end{table}
+
+\para{Conversions and the lookup.} The values on conversions are taken from the write-ups of the runs. When thinking wrote the labels, workings got 324, 304 and 341 of 360 right (89.7\%), while bare answers to the same 286 questions only got 279, 265 and 246 (73.1\%). With the stricter check, five trainings reached 97.2\% on 360 new questions (357, 346, 348, 348 and 350). The cheapest rival is a lookup, where we just give the untouched model the one right line of the sheet and let it calculate. It got 85.6\% on the first questions, which is better than the 65.9\% of the \aset{}, though it takes 0.7 seconds instead of 0.1. On the new questions a simple lookup got 82.5\% while our best one got 92.2\%, and since the \wset{} is 4.9 points ahead of our best one and our rule asked for 5, we can only call it level. On the eight topics, the working on Qwen3-1.7B beats the plain lookup in all three trainings on five topics, and lookup+ on four. On SmolLM3-3B lookup+ did better though, as it averages 95\% on the seven trained topics while the working averages 91\%.
+
+\para{New kinds of question.} Questions that combined two drugs failed, as workings with labels from a program only got 2, 2 and 0 of 120 right. When we practised these questions on three drugs with a program's labels, two held-out drugs got to 116, 113 and 60 of 120.
+
+\para{Unprotected side effects.} After the 720 steps with the better checked labels, fast school maths fell from 75.0 to 62.5\% on 96 questions, while thinking on maths did not fall (85 to 89\% against 78\%). In the longer trainings of 5,448 steps thinking did fall though, to 36.5 and 76.0\% with workings and to 60.4 and 61.5\% with bare answers. We expected workings to protect the thinking mode and had written this down before, but it did not hold. We did not test the side effects on the eight topics.
+
+\para{Why geology fails.} On questions like ``$X$ million years older than'', the thinking mode is only right on 54\%, as it subtracts where it should add. Since several replies agree on the same wrong reading and all their sums are true, the check accepts them, so only 60\% of the kept labels of this kind are right, and about 81\% of all kept geology labels. On the other seven topics 98 to 100\% of the kept labels are right.
+
+\para{Rule first or sum first?} The training text gives the rule before the sum, so when a row has to be picked by a computed number, the model has to name it too early. When we put the sum first, two-step questions went from 77 to 99\% on the Beaufort scale, from 46 to 99\% on anniversaries, and from 46 to 61\% on geology (three trainings each). Still, it cost 6 points on South Asian units (one training), so we cannot say that it is the better order everywhere.
+
+\para{Stating a fact is weaker than using it.} When we asked for the fact directly, the trained models were only right on 28\% (eras), 39\% (time zones), 33\% (anniversaries) and 11\% (geology), while on the other four topics they were right on 78 to 100\%. In the weak four they often write the right line, but then they also do a sum that nobody asked for.
+
+\para{Different trainings on the conversions.} The 89.7\% and 97.2\% are from trainings on just the conversions, while the 95.5\% in Table~\ref{tab:head} is from the final \wset{}, which learned the notes and conversions together.
+
+\para{Exactness.} With a tolerance of 0.5\% instead of 1.5\%, South Asian units fall from 95.5 to 79.0\% on Qwen3-1.7B and would not pass the bar, as the model slips in long multiplications.
+
+\para{Notes.} The seeds of the \wset{} are in Table~\ref{tab:costseeds}, while the bare control got 61.1, 67.4 and 74.3\% on the 144 notes. Of the kept labels that we could check, 98\% were right when both readings confirmed them, while it was 83\% for the ones that rest on the second whole-note reading. We also compared six variants (half or all of the training, with a cut to 4, to 8, or none) on separate questions, and the full training without a cut only just won. On the 144 notes, 65 of the 66 remaining errors are misread numbers, so the problem is mostly in the reading and not in the sums.
+
+\section{What the repair costs: details}\label{app:costs}
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{5pt}
+\caption{Nearby practice against general practice for the \aset{} before the cut, with three trainings each. ``Style gap'' is the part of the lead on questions where general practice gives a bare number while nearby practice gives a working. We counted this after the results.}\label{tab:style}
+\input{tables/style}
+\end{table}
+
+\begin{table}[t]\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Right answers in \%, by seed where three numbers are given (201, 202, 203, while ``+ practice'' only has 201 and 202). For the \aset{} we show the unprotected repair, then general practice, then 500 nearby answers, then the final version (1,000 nearby answers and the cut). For the \wset{} we show practice only, and practice with the cut. A dash means it was not read.}\label{tab:costseeds}
+\resizebox{\linewidth}{!}{\input{tables/costseeds}}\end{table}
+
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{5pt}
+\caption{Points gained or lost against the untouched model with 95\% intervals over questions. A test passes if the whole interval is above $-10$ ($-15$ for the notes and for general knowledge in thinking mode) and no single training loses as much. So a pass rules out a loss of that size on average. $^{\dagger}$Fails. The rule for the \wset{} covers eight of its nine readings and general knowledge was read in addition. We counted the losses of ``practice only'' on the last two rows after the test of the version with the cut, and they have no interval.}\label{tab:limits}
+\input{tables/limits}\end{table}
+
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{6pt}
+\caption{Right answers in \% on the new questions by kind for the \wset{}. We show the untouched model, the version with the cut and the version without it.}\label{tab:newq}
+\input{tables/newquestions}\end{table}
+
+\para{The test on new questions.} The rule was fixed for the \wset{} with the cut, and it lost 34 points \ci{28}{40} on the 320 glucose and calcium questions and 7.5 points \ci{1.9}{13.0} on the 192 questions about tablets. After that we also counted the version without the cut on the same questions.
+
+\para{Two observations on the answer style.} We only saw both of these after the results.
+\begin{itemize}
+\item \emph{The gain from nearby practice sits where the style changes.} We compared 500 nearby practice answers with 500 general ones, and almost all of the lead is on questions where the general version gives a bare number and the nearby version gives a working (Table~\ref{tab:style}). When both give a bare number, both of them are mostly wrong.
+\item \emph{Style is not everything.} With the cut the trained closing sentence is gone, but 285 of the 960 answers still start with a one-line conversion, and the answers stay wrong in both forms.
+\end{itemize}
+
+\para{What was practised.} \emph{General practice} is the untouched model's own output, which is 985 reasonings (400 on school maths, 350 on notes, 235 on general questions) along with its fast answers to 504 maths problems and 724 general questions from the Dolly collection \cite{dolly2023}. \emph{Nearby practice} is its own fast answers on units and on dose arithmetic with other drugs, and we only kept the ones that were finished and right by public conversion factors. The comparison in Table~\ref{tab:style} uses 500 of them against 500 more general ones, though the general ones were longer. Both final versions use 1,000 of them, with 400 on doses and 600 on units, and none of them are on a tested fact.
+
+\para{The cut.} Each layer's update is a matrix of rank 32. We only keep its 4 largest singular directions, which is about three quarters of its size. On the version with 500 nearby answers the cut brought every test within its limit but cost 5.1 points of the repair \ci{2.1}{8.3}. On the protected version the repair is not shown to be weaker than before the cut ($-1.6$ \ci{$-4.9$}{1.6}). Practice and cut were not tested apart there.
+
+\para{Unfinished answers.} With the cut in the \wset{}, 147 of the 960 answers on glucose and calcium run in a loop until the limit. All of these are on calcium from mmol/L to mg/dL. If we only count finished answers this version is right on 37.5\%, against 65.4\% for the untouched model on the same questions.
+
+\para{Known losses of the protected \aset{}.} On the older questions glucose from mg/dL to mmol/L falls from 4 of 7 right to none in every seed. Calcium in the same direction falls from 5 of 7 to 2, 1 and 1. Tablet questions with two tablets per dose fall from 9 of 10 to 7, 6 and 2. We found these losses after the results.
+
+\para{Where gains in thinking mode come from.} We count every answer, also when the reasoning was cut off and an answer was forced. On maths the untouched model finishes on 78\% of the problems and the protected \aset{} on 81\%. Both are then right on 97 to 98\%. On the notes with the sheet both finish on about half and are right as often there. The gain comes from the unfinished ones, where the model can fall back on what the repair taught it. Neither is evidence of better reasoning.
+
+\para{Time.} For the \aset{} it took 229 minutes to label 1,600 notes and 63 minutes to train one model of the unprotected repair.
+
+\section{Crossing into the thinking mode: details}\label{app:cross}
+\begin{table}[!ht]\centering\footnotesize\setlength{\tabcolsep}{6pt}
+\caption{96 questions on six steroid and cortisol facts in thinking mode, without the sheet. The version without thinking practice also has 1,400 fewer training steps, so the difference between the two trained versions could have more than one cause.}\label{tab:cross}
+\input{tables/crossing}\end{table}
+
+\para{By version.} The untouched model gets only 2.1\% right. The model trained with the usual practice of its own thinking gets 66.0\%, while the model whose thinking was \emph{never} trained gets 79.5\% (85, 76 and 77\% by seed). This is a gain of 77 points \ci{70}{84} under a rule fixed beforehand. So with thinking practice the gain was 13.5 points smaller \ci{7.3}{19.8}, although that version also trained for 1,400 more steps. Every right answer comes after at least 50 words of reasoning.
+
+\para{The fact is recalled more often than it is used correctly.} The right number appears somewhere in 266/288 texts. But out of the 59 wrong answers, 37 contain the right number and 16 apply the conversion backwards.
+
+\para{Other readings.} The labels for these six facts are the thinking mode's own workings, written with the sheet in view. The untouched model finished its reasoning on only 37/96 questions. In fast mode, the model without thinking practice gets 92\% of the same questions right, and the model with it gets 95\%. The version without thinking practice also gets 87\% on 100 school maths problems in thinking mode (untouched 81\%), and 84.0\% on the notes in fast mode. Five questions had a sentence pattern that was not in the training, and 10/15 answers on them are right, which is too few to conclude anything from. Cortisol is the weakest fact (24/48).

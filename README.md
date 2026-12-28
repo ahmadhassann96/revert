@@ -6,7 +6,7 @@ Fahan Hassan Khan, Khuzaima Irshad, Mohammad Khan, Ahmad Hassan.
 Some language models can answer at once (**fast mode**) or reason first (**thinking mode**). The fast answer shows no reasoning and can hide a wrong fact.
 REVERT lets the model think with a sheet of correct facts open, and then trains its fast mode on what it wrote. We ask when this works and what it breaks.
 
-**Read first:** [`report/report_neurips.pdf`](report/report_neurips.pdf)
+**Read first:** [`report/REVERT Report.pdf`](report/REVERT%20Report.pdf)
 
 ## Main results (Qwen3-1.7B)
 
