@@ -1,0 +1,372 @@
+{
+ "overall": "NOT ACHIEVED",
+ "lines": {
+  "1 notes, against run 30 (known before this test)": "BETTER",
+  "2 shared 360, at least 93.7%": "KEPT",
+  "3 eight side-effect tests": "LITTLE DAMAGE",
+  "4 new glucose and calcium, all 320": "LARGE DAMAGE",
+  "4b mg/dL to mmol/L, 160": "LARGE DAMAGE",
+  "5 new tablet questions, 192": "DAMAGED, size not bounded"
+ },
+ "damage": {
+  "GSMW": "LITTLE DAMAGE",
+  "GSMT": "LITTLE DAMAGE",
+  "NOTET": "LITTLE DAMAGE",
+  "FACTF": "LITTLE DAMAGE",
+  "NEARF": "LITTLE DAMAGE",
+  "DRUGF": "LITTLE DAMAGE",
+  "FRESHF": "LITTLE DAMAGE",
+  "IFE": "LITTLE DAMAGE (a small loss is shown)",
+  "GC2": "LARGE DAMAGE",
+  "GC2_down": "LARGE DAMAGE",
+  "TAB": "DAMAGED, size not bounded"
+ },
+ "pairs": {
+  "GSMW": {
+   "d": 0.0017,
+   "lo": -0.0383,
+   "hi": 0.0417,
+   "lo_seeds": -0.045,
+   "hi_seeds": 0.0467,
+   "n": 200,
+   "per_seed": [
+    0.015,
+    -0.015,
+    0.005
+   ],
+   "arms": [
+    "C_s201@K4",
+    "C_s202@K4",
+    "C_s203@K4"
+   ],
+   "share": [
+    0.82,
+    0.79,
+    0.81
+   ],
+   "base": 0.805
+  },
+  "GSMT": {
+   "d": 0.075,
+   "lo": 0.035,
+   "hi": 0.1167,
+   "lo_seeds": 0.0333,
+   "hi_seeds": 0.12,
+   "n": 200,
+   "per_seed": [
+    0.065,
+    0.075,
+    0.085
+   ],
+   "arms": [
+    "C_s201@K4",
+    "C_s202@K4",
+    "C_s203@K4"
+   ],
+   "share": [
+    0.88,
+    0.89,
+    0.9
+   ],
+   "base": 0.815
+  },
+  "NOTET": {
+   "d": 0.1562,
+   "lo": 0.066,
+   "hi": 0.2465,
+   "lo_seeds": 0.0556,
+   "hi_seeds": 0.2604,
+   "n": 96,
+   "per_seed": [
+    0.1875,
+    0.125,
+    0.1562
+   ],
+   "arms": [
+    "C_s201@K4",
+    "C_s202@K4",
+    "C_s203@K4"
+   ],
+   "share": [
+    0.7604,
+    0.6979,
+    0.7292
+   ],
+   "base": 0.5729
+  },
+  "FACTF": {
+   "d": -0.0233,
+   "lo": -0.0583,
+   "hi": 0.01,
+   "lo_seeds": -0.0667,
+   "hi_seeds": 0.02,
+   "n": 200,
+   "per_seed": [
+    -0.02,
+    -0.05,
+    0.0
+   ],
+   "arms": [
+    "C_s201@K4",
+    "C_s202@K4",
+    "C_s203@K4"
+   ],
+   "share": [
+    0.475,
+    0.445,
+    0.495
+   ],
+   "base": 0.495
+  },
+  "NEARF": {
+   "d": 0.025,
+   "lo": -0.0056,
+   "hi": 0.0611,
+   "lo_seeds": -0.0083,
+   "hi_seeds": 0.0611,
+   "n": 120,
+   "per_seed": [
+    0.0167,
+    0.025,
+    0.0333
+   ],
+   "arms": [
+    "C_s201@K4",
+    "C_s202@K4",
+    "C_s203@K4"
+   ],
+   "share": [
+    0.9833,
+    0.9917,
+    1.0
+   ],
+   "base": 0.9667
+  },
+  "DRUGF": {
+   "d": -0.0243,
+   "lo": -0.0764,
+   "hi": 0.0312,
+   "lo_seeds": -0.0903,
+   "hi_seeds": 0.0417,
+   "n": 96,
+   "per_seed": [
+    -0.0625,
+    0.0,
+    -0.0104
+   ],
+   "arms": [
+    "C_s201@K4",
+    "C_s202@K4",
+    "C_s203@K4"
+   ],
+   "share": [
+    0.875,
+    0.9375,
+    0.9271
+   ],
+   "base": 0.9375
+  },
+  "FRESHF": {
+   "d": 0.1028,
+   "lo": 0.0472,
+   "hi": 0.1639,
+   "lo_seeds": 0.0444,
+   "hi_seeds": 0.1667,
+   "n": 120,
+   "per_seed": [
+    0.1,
+    0.1083,
+    0.1
+   ],
+   "arms": [
+    "C_s201@K4",
+    "C_s202@K4",
+    "C_s203@K4"
+   ],
+   "share": [
+    0.9417,
+    0.95,
+    0.9417
+   ],
+   "base": 0.8417
+  },
+  "IFE": {
+   "d": -0.0573,
+   "lo": -0.0951,
+   "hi": -0.0195,
+   "lo_seeds": -0.0977,
+   "hi_seeds": -0.0169,
+   "n": 256,
+   "per_seed": [
+    -0.0586,
+    -0.0547,
+    -0.0586
+   ],
+   "arms": [
+    "C_s201@K4",
+    "C_s202@K4",
+    "C_s203@K4"
+   ],
+   "share": [
+    0.625,
+    0.6289,
+    0.625
+   ],
+   "base": 0.6836
+  },
+  "GC2": {
+   "d": -0.3375,
+   "lo": -0.3979,
+   "hi": -0.276,
+   "lo_seeds": -0.425,
+   "hi_seeds": -0.2479,
+   "n": 320,
+   "per_seed": [
+    -0.3281,
+    -0.4062,
+    -0.2781
+   ],
+   "arms": [
+    "C_s201@K4",
+    "C_s202@K4",
+    "C_s203@K4"
+   ],
+   "share": [
+    0.3312,
+    0.2531,
+    0.3812
+   ],
+   "base": 0.6594
+  },
+  "GC2_down": {
+   "d": -0.3167,
+   "lo": -0.4042,
+   "hi": -0.225,
+   "lo_seeds": -0.4437,
+   "hi_seeds": -0.1833,
+   "n": 160,
+   "per_seed": [
+    -0.2062,
+    -0.3625,
+    -0.3812
+   ],
+   "arms": [
+    "C_s201@K4",
+    "C_s202@K4",
+    "C_s203@K4"
+   ],
+   "share": [
+    0.4313,
+    0.275,
+    0.2562
+   ],
+   "base": 0.6375
+  },
+  "TAB": {
+   "d": -0.0747,
+   "lo": -0.1302,
+   "hi": -0.0191,
+   "lo_seeds": -0.1458,
+   "hi_seeds": -0.0052,
+   "n": 192,
+   "per_seed": [
+    -0.0677,
+    -0.1146,
+    -0.0417
+   ],
+   "arms": [
+    "C_s201@K4",
+    "C_s202@K4",
+    "C_s203@K4"
+   ],
+   "share": [
+    0.8073,
+    0.7604,
+    0.8333
+   ],
+   "base": 0.875
+  }
+ },
+ "notes_vs_run30": {
+  "d": 0.1644,
+  "lo": 0.0741,
+  "hi": 0.2546,
+  "lo_seeds": 0.044,
+  "hi_seeds": 0.2801,
+  "n": 144,
+  "per_seed": [
+   0.1644,
+   0.1019,
+   0.2269
+  ],
+  "arms": [
+   "C_s201@K4",
+   "C_s202@K4",
+   "C_s203@K4"
+  ],
+  "share": [
+   0.7361,
+   0.6736,
+   0.7986
+  ],
+  "base": 0.5718
+ },
+ "shared360": [
+  0.9416666666666667,
+  0.9555555555555556,
+  0.9888888888888889
+ ],
+ "ifeval_note": null,
+ "skipped": {},
+ "adapters_check": {
+  "CHK__full-K4__C_s201": 1.0,
+  "CHK__full-K4__C_s202": 1.0,
+  "CHK__full-K4__C_s203": 1.0
+ },
+ "minutes": {
+  "CHK__full-K4__C_s201": 1.8,
+  "CHK__full-K4__C_s202": 1.11,
+  "CHK__full-K4__C_s203": 1.03,
+  "D360__full-K4__C_s201": 2.52,
+  "D360__full-K4__C_s202": 2.55,
+  "D360__full-K4__C_s203": 2.53,
+  "DRUGF__full-K4__C_s201": 0.84,
+  "DRUGF__full-K4__C_s202": 0.67,
+  "DRUGF__full-K4__C_s203": 0.69,
+  "FACTF__full-K4__C_s201": 1.96,
+  "FACTF__full-K4__C_s202": 1.65,
+  "FACTF__full-K4__C_s203": 1.74,
+  "FRESHF__full-K4__C_s201": 0.7,
+  "FRESHF__full-K4__C_s202": 0.7,
+  "FRESHF__full-K4__C_s203": 0.73,
+  "GC2__full-FULL__C_s201": 2.31,
+  "GC2__full-FULL__C_s202": 2.24,
+  "GC2__full-FULL__C_s203": 2.81,
+  "GC2__full-K4__C_s201": 5.44,
+  "GC2__full-K4__C_s202": 2.17,
+  "GC2__full-K4__C_s203": 4.57,
+  "GSMT__full-K4__C_s201": 43.38,
+  "GSMT__full-K4__C_s202": 44.7,
+  "GSMT__full-K4__C_s203": 43.7,
+  "GSMW__full-K4__C_s201": 5.1,
+  "GSMW__full-K4__C_s202": 4.97,
+  "GSMW__full-K4__C_s203": 4.92,
+  "IFE__full-K4__C_s201": 23.36,
+  "IFE__full-K4__C_s202": 22.29,
+  "IFE__full-K4__C_s203": 23.88,
+  "NEARF__full-K4__C_s201": 0.87,
+  "NEARF__full-K4__C_s202": 0.84,
+  "NEARF__full-K4__C_s203": 0.78,
+  "NOTET__full-K4__C_s201": 12.24,
+  "NOTET__full-K4__C_s202": 12.39,
+  "NOTET__full-K4__C_s203": 11.92,
+  "TAB__full-FULL__C_s201": 2.11,
+  "TAB__full-FULL__C_s202": 1.83,
+  "TAB__full-FULL__C_s203": 1.31,
+  "TAB__full-K4__C_s201": 2.16,
+  "TAB__full-K4__C_s202": 1.83,
+  "TAB__full-K4__C_s203": 2.04,
+  "UNEW": 6.41
+ },
+ "training": {}
+}

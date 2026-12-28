@@ -1,0 +1,3 @@
+# for the scripts in analysis/. The notebooks install what they need on Kaggle.
+numpy
+matplotlib

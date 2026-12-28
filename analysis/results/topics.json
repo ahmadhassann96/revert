@@ -1,0 +1,38 @@
+{
+ "eight_topics": [
+  ["Topic", "Kind", "Untouched", "Bare answers", "Working", "Lookup", "Lookup+", "Unseen wording", "Repaired"],
+  ["South Asian units", "conversion", "1", "47", "95.5 (93, 96, 98)", "90", "93", "96", "yes"],
+  ["Bottle sizes", "conversion", "0", "86", "98.9 (98, 100, 99)", "82", "98", "98", "yes"],
+  ["Calendar eras", "add or subtract", "9", "52", "96.5 (98, 95, 97)", "85", "78", "98", "yes"],
+  ["Time zones", "add or subtract", "10", "51", "95.1 (97, 96, 92)", "72", "67", "94", "yes"],
+  ["Old temperature scales", "formula", "18", "29", "96.5 (97, 98, 95)", "77", "85", "94", "yes"],
+  ["Beaufort scale", "range", "13", "58", "90.5 (88, 94, 88)", "69", "79", "77", "yes"],
+  ["Geological periods", "range", "19", "43", "60.3 (63, 62, 56)", "85", "73", "58", "no"],
+  ["Wedding anniversaries", "word", "0", "60", "84.1 (90, 80, 83)", "82", "96", "75", "yes"],
+  ["Average of the 8", "", "9", "53", "89.7", "80", "84", "", "7 of 8"],
+  ["Drug facts (reference, not counted)", "conversion", "1", "not run", "97.9 (98, 97, 99)", "85", "94", "none", ""]
+ ],
+ "same_questions": [
+  ["Topic", "Bare answers", "Bare, same questions", "Working", "Working adds", "Filter adds"],
+  ["South Asian units", "47", "45", "95", "+50", "-2"],
+  ["Bottle sizes", "86", "87", "99", "+12", "+1"],
+  ["Calendar eras", "52", "52", "97", "+45", "0"],
+  ["Time zones", "51", "60", "95", "+35", "+9"],
+  ["Temperature scales", "29", "28", "97", "+69", "-1"],
+  ["Beaufort", "58", "74", "90", "+16", "+16"],
+  ["Geology", "43", "46", "60", "+15", "+2"],
+  ["Anniversaries", "60", "70", "84", "+14", "+10"],
+  ["Average", "53", "58", "90", "+32", "+4"]
+ ],
+ "second_model": [
+  ["Topic", "Untouched", "Bare", "Working", "Unseen wording", "Lookup", "Lookup+", "Labels kept, right", "Repaired"],
+  ["South Asian units", "2", "56", "97", "96", "96", "99", "326, 99%", "yes"],
+  ["Bottle sizes", "8", "82", "98", "99", "100", "100", "356, 100%", "yes"],
+  ["Calendar eras", "11", "55", "100", "97", "92", "95", "348, 100%", "yes"],
+  ["Time zones", "24", "25", "81", "77", "83", "87", "201, 97%", "yes, just"],
+  ["Temperature scales", "22", "37", "92", "84", "66", "95", "336, 100%", "yes"],
+  ["Beaufort", "17", "69", "90", "89", "92", "99", "340, 99%", "yes"],
+  ["Anniversaries", "0", "60", "80", "80", "68", "92", "241, 99%", "by a hair"],
+  ["Geology", "27", "not trained", "not trained", "", "94", "81", "39, 92%", "no"]
+ ]
+}

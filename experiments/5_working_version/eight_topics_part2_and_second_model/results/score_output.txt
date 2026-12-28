@@ -1,0 +1,46 @@
+CHECKS
+  66 trainings on the questions as built; no overlap with training; new questions not in the first run; reused labels unchanged; new label checks reproduced
+
+CONTROL
+  SOUTHASIA    OB 46.8  OK 45.0  OW 95.5  working True filter False
+  BOTTLES      OB 86.2  OK 87.4  OW 98.9  working True filter False
+  ERAS         OB 51.6  OK 52.0  OW 96.6  working True filter False
+  TIMEZONES    OB 51.5  OK 60.1  OW 95.1  working True filter False
+  TEMPSCALES   OB 28.8  OK 27.5  OW 96.6  working True filter False
+  BEAUFORT     OB 58.2  OK 74.1  OW 90.5  working True filter True
+  GEOLOGY      OB 43.3  OK 45.6  OW 60.2  working True filter False
+  ANNIVERSARY  OB 59.5  OK 70.0  OW 84.1  working True filter True
+  averages {'OW': 89.7, 'OK': 57.7, 'OB': 53.2} | working helps on 8 of 8, filter on 2 of 8
+
+SUM FIRST, two-step questions
+  BEAUFORT     OS 99.2/97.5/100.0 mean 98.9 | OW 73.3/70.8/85.8 mean 76.7 | True ['31-0 p=9e-10', '35-3 p=7e-08', '17-0 p=2e-05']
+  GEOLOGY      OS 59.2/63.3/60.8 mean 61.1 | OW 45.8/50.8/40.8 mean 45.8 | True ['32-16 p=0.03', '29-14 p=0.03', '33-9 p=0.0003']
+  ANNIVERSARY  OS 100.0/98.3/97.5 mean 98.6 | OW 58.3/32.5/45.8 mean 45.6 | True ['50-0 p=2e-15', '79-0 p=3e-24', '62-0 p=4e-19']
+  helps on 3 of 3
+SUM FIRST, all 360 questions, and by kind of question
+  SOUTHASIA    OS 91.4 OW 96.7 diff -5.3 {'S0': '98/99', 'S1': '79/92', 'S2': '98/99'} ['10-29 p=0.003']
+               at 0.5% tolerance {'OS': 79.4, 'OW': 85.0}
+  BOTTLES      OS 99.4 OW 99.2 diff +0.3 {'S0': '100/99', 'S1': '98/98', 'S2': '100/100'} ['3-2 p=1']
+               at 0.5% tolerance {'OS': 98.6, 'OW': 98.6}
+  ERAS         OS 96.9 OW 98.3 diff -1.4 {'S0': '98/100', 'S1': '98/98', 'S2': '95/98'} ['3-8 p=0.2']
+  TIMEZONES    OS 93.3 OW 93.6 diff -0.3 {'S0': '97/98', 'S1': '89/84', 'S2': '94/98'} ['18-19 p=1']
+  TEMPSCALES   OS 98.9 OW 96.7 diff +2.2 {'S0': '100/99', 'S1': '98/97', 'S2': '98/94'} ['11-3 p=0.06']
+               at 0.5% tolerance {'OS': 93.3, 'OW': 90.8}
+  BEAUFORT     OS 97.4 OW 87.8 diff +9.6 {'S0': '99/93', 'S1': '99/77', 'S2': '94/94'} ['41-6 p=2e-07', '53-4 p=6e-12', '24-4 p=0.0002']
+  GEOLOGY      OS 67.3 OW 62.7 diff +4.6 {'S0': '95/94', 'S1': '61/46', 'S2': '46/48'} ['40-19 p=0.009', '43-31 p=0.2', '39-22 p=0.04']
+  ANNIVERSARY  OS 96.9 OW 78.9 diff +18.1 {'S0': '100/96', 'S1': '99/46', 'S2': '92/95'} ['66-1 p=9e-19', '86-1 p=1e-24', '67-22 p=2e-06']
+  averages {'OS': 92.7, 'OW': 89.2}
+
+SECOND MODEL
+  SOUTHASIA    untouched 2.0 labels 326 right 99.4 | OB 55.2 OW 97.2 (245 of 252) unseen 96.3 fact 100 | lookup 96.4 8-6 p=0.8 | lookup+ 98.8 2-6 p=0.3 | True True at 0.5% 72.2 {'S0': 99, 'S1': 95, 'S2': 98}
+  BOTTLES      untouched 7.9 labels 356 right 100.0 | OB 81.7 OW 98.4 (248 of 252) unseen 99.1 fact 17 | lookup 100.0 0-4 p=0.1 | lookup+ 100.0 0-4 p=0.1 | True True at 0.5% 98.0 {'S0': 98, 'S1': 98, 'S2': 100}
+  ERAS         untouched 10.7 labels 348 right 100.0 | OB 54.8 OW 99.6 (251 of 252) unseen 97.2 fact 83 | lookup 92.5 18-0 p=8e-06 | lookup+ 94.8 13-1 p=0.002 | True True  {'S0': 100, 'S1': 99, 'S2': 100}
+  TIMEZONES    untouched 24.2 labels 201 right 97.0 | OB 24.6 OW 80.6 (203 of 252) unseen 76.9 fact 92 | lookup 82.9 31-37 p=0.5 | lookup+ 86.5 24-39 p=0.08 | True True  {'S0': 92, 'S1': 61, 'S2': 89}
+  TEMPSCALES   untouched 22.5 labels 336 right 100.0 | OB 37.3 OW 92.5 (233 of 252) unseen 84.3 fact 100 | lookup 65.9 73-6 p=1e-15 | lookup+ 94.8 13-19 p=0.4 | True True at 0.5% 82.1 {'S0': 85, 'S1': 100, 'S2': 93}
+  BEAUFORT     untouched 17.1 labels 340 right 99.4 | OB 69.0 OW 89.7 (226 of 252) unseen 88.9 fact 92 | lookup 91.7 20-25 p=0.6 | lookup+ 98.8 2-25 p=6e-06 | True True  {'S0': 100, 'S1': 82, 'S2': 87}
+  GEOLOGY      untouched 26.6 labels 39 right 92.3 NOT TRAINED (counts as a failure) {'rule not copied': 166, 'ok': 22, 'form': 69, 'no answer': 24, 'no working': 4, 'working does not lead to the rule': 1, 'false step': 21, 'number from nowhere': 36, 'answer not supported': 9, 'question number not used': 1, 'unreadable working': 7} lookup 93.7 80.6
+  ANNIVERSARY  untouched 0.0 labels 241 right 99.2 | OB 59.5 OW 78.2 (197 of 252) unseen 78.7 fact 75 | lookup 67.9 59-33 p=0.009 | lookup+ 92.1 18-53 p=4e-05 | False True  {'S0': 99, 'S1': 44, 'S2': 92}
+  averages over the 7 trained topics {'untouched': 12.1, 'OB': 54.6, 'OW': 90.9, 'lookup': 85.3, 'lookup+': 95.1} 
+  count 8, repaired 6, not factor 4, beats bare 7 -> GENERAL
+
+The two readers disagree on 41 of 59592 readings (questions read more than once are counted each time)

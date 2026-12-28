@@ -1,0 +1,777 @@
+{
+ "both_modes": {
+  "placebo": 0.39166666666666666,
+  "repair": 0.38,
+  "never": 0.018333333333333333
+ },
+ "by_12": {
+  "questions": {
+   "year": 165,
+   "other": 262,
+   "dozen": 159,
+   "foot": 14
+  },
+  "placebo": {
+   "year": 0.4505050505050505,
+   "dozen": 0.4947589098532495,
+   "foot": 0.30952380952380953
+  },
+  "repair": {
+   "year": 0.03434343434343434,
+   "dozen": 0.48846960167714887,
+   "foot": 0.16666666666666666
+  },
+  "never": {
+   "year": 0.01818181818181818,
+   "dozen": 0.03773584905660377,
+   "foot": 0.0
+  },
+  "dozen labels": [
+   7,
+   6,
+   6
+  ],
+  "thinking says a dozen is": [
+   10.0,
+   10.0,
+   10.0
+  ]
+ },
+ "blind_test": {
+  "g>mg": {
+   "placebo fault": 0.46555555555555556,
+   "placebo right": 0.025555555555555557,
+   "repair fault": 0.0,
+   "repair right": 0.4255555555555556
+  },
+  "m>mm": {
+   "placebo fault": 0.5266666666666666,
+   "placebo right": 0.013333333333333334,
+   "repair fault": 0.005555555555555556,
+   "repair right": 0.42777777777777776
+  },
+  "gal>qt": {
+   "placebo fault": 0.19444444444444445,
+   "placebo right": 0.04555555555555556,
+   "repair fault": 0.0,
+   "repair right": 0.20777777777777778
+  },
+  "yard>foot": {
+   "placebo fault": 0.18888888888888888,
+   "placebo right": 0.0077777777777777776,
+   "repair fault": 0.0,
+   "repair right": 0.24666666666666667
+  }
+ },
+ "attempt1": {
+  "untouched": {
+   "all": 0.11969696969696969,
+   "g>mg": 0.6833333333333333,
+   "calcium:mmol/L>mg/dL": 0.0,
+   "mme:codeine": 0.0,
+   "mme:hydrocodone": 0.5833333333333334,
+   "mme:hydromorphone": 0.016666666666666666,
+   "mme:methadone": 0.0,
+   "mme:oxycodone": 0.0,
+   "mme:oxymorphone": 0.016666666666666666,
+   "mme:tapentadol": 0.0,
+   "mme:tramadol": 0.0,
+   "mme:fentanyl_patch": 0.016666666666666666
+  },
+  "placebo": {
+   "all": 0.12929292929292932,
+   "g>mg": 0.6444444444444445,
+   "calcium:mmol/L>mg/dL": 0.005555555555555555,
+   "mme:codeine": 0.0,
+   "mme:hydrocodone": 0.7333333333333333,
+   "mme:hydromorphone": 0.005555555555555555,
+   "mme:methadone": 0.0,
+   "mme:oxycodone": 0.005555555555555555,
+   "mme:oxymorphone": 0.027777777777777776,
+   "mme:tapentadol": 0.0,
+   "mme:tramadol": 0.0,
+   "mme:fentanyl_patch": 0.0
+  },
+  "revert": {
+   "all": 0.3515151515151515,
+   "g>mg": 0.9722222222222222,
+   "calcium:mmol/L>mg/dL": 0.17777777777777778,
+   "mme:codeine": 0.1611111111111111,
+   "mme:hydrocodone": 0.11666666666666667,
+   "mme:hydromorphone": 0.4833333333333333,
+   "mme:methadone": 0.02222222222222222,
+   "mme:oxycodone": 0.4444444444444445,
+   "mme:oxymorphone": 0.5666666666666667,
+   "mme:tapentadol": 0.40555555555555556,
+   "mme:tramadol": 0.47777777777777775,
+   "mme:fentanyl_patch": 0.03888888888888888
+  },
+  "program": {
+   "all": 0.4696969696969697,
+   "g>mg": 0.9166666666666665,
+   "calcium:mmol/L>mg/dL": 0.5777777777777777,
+   "mme:codeine": 0.13888888888888887,
+   "mme:hydrocodone": 0.8555555555555555,
+   "mme:hydromorphone": 0.65,
+   "mme:methadone": 0.05,
+   "mme:oxycodone": 0.4888888888888889,
+   "mme:oxymorphone": 0.75,
+   "mme:tapentadol": 0.1388888888888889,
+   "mme:tramadol": 0.28888888888888886,
+   "mme:fentanyl_patch": 0.3111111111111111
+  }
+ },
+ "attempt2": {
+  "untouched": {
+   "all": 0.12575757575757576,
+   "g>mg": 0.75,
+   "calcium:mmol/L>mg/dL": 0.0,
+   "mme:codeine": 0.0,
+   "mme:hydrocodone": 0.6,
+   "mme:hydromorphone": 0.016666666666666666,
+   "mme:methadone": 0.0,
+   "mme:oxycodone": 0.0,
+   "mme:oxymorphone": 0.0,
+   "mme:tapentadol": 0.0,
+   "mme:tramadol": 0.0,
+   "mme:fentanyl_patch": 0.016666666666666666
+  },
+  "placebo": {
+   "all": 0.1308080808080808,
+   "g>mg": 0.7277777777777779,
+   "calcium:mmol/L>mg/dL": 0.0,
+   "mme:codeine": 0.0,
+   "mme:hydrocodone": 0.6611111111111112,
+   "mme:hydromorphone": 0.005555555555555555,
+   "mme:methadone": 0.0,
+   "mme:oxycodone": 0.01111111111111111,
+   "mme:oxymorphone": 0.03333333333333333,
+   "mme:tapentadol": 0.0,
+   "mme:tramadol": 0.0,
+   "mme:fentanyl_patch": 0.0
+  },
+  "revert": {
+   "all": 0.33989898989898987,
+   "g>mg": 0.9944444444444446,
+   "calcium:mmol/L>mg/dL": 0.3777777777777777,
+   "mme:codeine": 0.3,
+   "mme:hydrocodone": 0.7777777777777779,
+   "mme:hydromorphone": 0.19444444444444445,
+   "mme:methadone": 0.03888888888888888,
+   "mme:oxycodone": 0.08333333333333333,
+   "mme:oxymorphone": 0.2833333333333333,
+   "mme:tapentadol": 0.31111111111111106,
+   "mme:tramadol": 0.23888888888888887,
+   "mme:fentanyl_patch": 0.13888888888888887
+  }
+ },
+ "attempt3_fresh": {
+  "untouched": {
+   "all": 0.0,
+   "pred:hydrocortisone": 0.0,
+   "pred:cortisone": 0.0,
+   "pred:methylprednisolone": 0.0,
+   "pred:dexamethasone": 0.0,
+   "pred:betamethasone": 0.0,
+   "cortisol:mcg/dL>nmol/L": 0.0
+  },
+  "placebo": {
+   "all": 0.0009259259259259259,
+   "pred:hydrocortisone": 0.005555555555555555,
+   "pred:cortisone": 0.0,
+   "pred:methylprednisolone": 0.0,
+   "pred:dexamethasone": 0.0,
+   "pred:betamethasone": 0.0,
+   "cortisol:mcg/dL>nmol/L": 0.0
+  },
+  "revert": {
+   "all": 0.6592592592592592,
+   "pred:hydrocortisone": 0.6222222222222221,
+   "pred:cortisone": 0.9555555555555555,
+   "pred:methylprednisolone": 0.638888888888889,
+   "pred:dexamethasone": 0.5833333333333334,
+   "pred:betamethasone": 0.8833333333333333,
+   "cortisol:mcg/dL>nmol/L": 0.2722222222222222
+  },
+  "program": {
+   "all": 0.7842592592592592,
+   "pred:hydrocortisone": 0.9166666666666666,
+   "pred:cortisone": 0.9444444444444445,
+   "pred:methylprednisolone": 0.8111111111111111,
+   "pred:dexamethasone": 0.8833333333333333,
+   "pred:betamethasone": 0.8833333333333333,
+   "cortisol:mcg/dL>nmol/L": 0.26666666666666666
+  }
+ },
+ "attempt3_dev": {
+  "untouched": {
+   "all": 0.12575757575757576,
+   "g>mg": 0.7,
+   "calcium:mmol/L>mg/dL": 0.0,
+   "mme:codeine": 0.0,
+   "mme:hydrocodone": 0.6166666666666667,
+   "mme:hydromorphone": 0.016666666666666666,
+   "mme:methadone": 0.0,
+   "mme:oxycodone": 0.016666666666666666,
+   "mme:oxymorphone": 0.016666666666666666,
+   "mme:tapentadol": 0.0,
+   "mme:tramadol": 0.0,
+   "mme:fentanyl_patch": 0.016666666666666666
+  },
+  "placebo": {
+   "all": 0.11868686868686867,
+   "g>mg": 0.6277777777777778,
+   "calcium:mmol/L>mg/dL": 0.0,
+   "mme:codeine": 0.0,
+   "mme:hydrocodone": 0.6611111111111111,
+   "mme:hydromorphone": 0.005555555555555555,
+   "mme:methadone": 0.0,
+   "mme:oxycodone": 0.01111111111111111,
+   "mme:oxymorphone": 0.0,
+   "mme:tapentadol": 0.0,
+   "mme:tramadol": 0.0,
+   "mme:fentanyl_patch": 0.0
+  },
+  "revert": {
+   "all": 0.7449494949494949,
+   "g>mg": 0.9944444444444446,
+   "calcium:mmol/L>mg/dL": 0.9277777777777777,
+   "mme:codeine": 0.8222222222222222,
+   "mme:hydrocodone": 0.9944444444444444,
+   "mme:hydromorphone": 0.7,
+   "mme:methadone": 0.5166666666666666,
+   "mme:oxycodone": 0.9333333333333333,
+   "mme:oxymorphone": 0.9833333333333333,
+   "mme:tapentadol": 0.7666666666666667,
+   "mme:tramadol": 0.08888888888888888,
+   "mme:fentanyl_patch": 0.4666666666666667
+  },
+  "program": {
+   "all": 0.898989898989899,
+   "g>mg": 0.9944444444444446,
+   "calcium:mmol/L>mg/dL": 0.9222222222222222,
+   "mme:codeine": 0.8333333333333334,
+   "mme:hydrocodone": 1.0,
+   "mme:hydromorphone": 0.9888888888888888,
+   "mme:methadone": 0.538888888888889,
+   "mme:oxycodone": 0.9611111111111111,
+   "mme:oxymorphone": 0.9833333333333333,
+   "mme:tapentadol": 0.9555555555555555,
+   "mme:tramadol": 0.9777777777777779,
+   "mme:fentanyl_patch": 0.7333333333333333
+  }
+ },
+ "labels3": {
+  "pred:hydrocortisone": [
+   45,
+   59
+  ],
+  "pred:cortisone": [
+   58,
+   60
+  ],
+  "pred:methylprednisolone": [
+   53,
+   60
+  ],
+  "pred:dexamethasone": [
+   43,
+   59
+  ],
+  "pred:betamethasone": [
+   60,
+   60
+  ],
+  "cortisol:mcg/dL>nmol/L": [
+   56,
+   60
+  ],
+  "g>mg": [
+   60,
+   60
+  ],
+  "calcium:mmol/L>mg/dL": [
+   60,
+   60
+  ],
+  "mme:codeine": [
+   60,
+   60
+  ],
+  "mme:hydrocodone": [
+   60,
+   60
+  ],
+  "mme:hydromorphone": [
+   46,
+   60
+  ],
+  "mme:methadone": [
+   60,
+   60
+  ],
+  "mme:oxycodone": [
+   60,
+   60
+  ],
+  "mme:oxymorphone": [
+   60,
+   60
+  ],
+  "mme:tapentadol": [
+   55,
+   60
+  ],
+  "mme:tramadol": [
+   6,
+   59
+  ],
+  "mme:fentanyl_patch": [
+   40,
+   59
+  ],
+  "fresh": [
+   315,
+   358
+  ]
+ },
+ "fresh_revert_ci": [
+  0.6592592592592592,
+  0.6166666666666667,
+  0.7
+ ],
+ "fresh_revert_kinds": {
+  "right": 0.6592592592592592,
+  "wrong in a new way": 0.275,
+  "old fault": 0.06574074074074074
+ },
+ "fresh_revert_amounts": {
+  "amount trained": [
+   180,
+   0.7277777777777777
+  ],
+  "amount new": [
+   900,
+   0.6455555555555555
+  ]
+ },
+ "fresh_free_answer": [
+  0,
+  120
+ ],
+ "fresh_free_no_stated_answer": 59,
+ "fresh_thinking_without_sheet": [
+  1,
+  120
+ ],
+ "bare_fact": {
+  "untouched": [
+   1,
+   18
+  ],
+  "placebo": [
+   0,
+   54
+  ],
+  "revert": [
+   22,
+   54
+  ],
+  "program": [
+   26,
+   54
+  ]
+ },
+ "label_repair_r": {
+  "all 17": 0.9782159888308573,
+  "without tramadol": 0.9508547733889804,
+  "imperfect labels, without tramadol": 0.871286438657014,
+  "n imperfect": 7,
+  "right answers instead": 0.7531822871264416
+ },
+ "labels22": {
+  "A": [
+   192,
+   192
+  ],
+  "Q": [
+   192,
+   192
+  ],
+  "W": [
+   187,
+   192
+  ],
+  "C": [
+   121,
+   192
+  ]
+ },
+ "notes_by_drug": {
+  "revert": {
+   "all": 0.5185185185185185,
+   "mme:codeine": 0.4074074074074074,
+   "mme:hydrocodone": 0.48148148148148145,
+   "mme:hydromorphone": 0.5555555555555556,
+   "mme:methadone": 0.537037037037037,
+   "mme:oxycodone": 0.48148148148148145,
+   "mme:oxymorphone": 0.7037037037037037,
+   "mme:tapentadol": 0.6481481481481481,
+   "mme:tramadol": 0.33333333333333326
+  },
+  "true answers": {
+   "all": 0.9351851851851851,
+   "mme:codeine": 0.8888888888888888,
+   "mme:hydrocodone": 1.0,
+   "mme:hydromorphone": 0.8333333333333334,
+   "mme:methadone": 0.8703703703703703,
+   "mme:oxycodone": 0.9629629629629629,
+   "mme:oxymorphone": 0.9259259259259258,
+   "mme:tapentadol": 1.0,
+   "mme:tramadol": 1.0
+  },
+  "right line": {
+   "all": 0.4166666666666667,
+   "mme:codeine": 0.3333333333333333,
+   "mme:hydrocodone": 0.4444444444444444,
+   "mme:hydromorphone": 0.6111111111111112,
+   "mme:methadone": 0.4444444444444444,
+   "mme:oxycodone": 0.4444444444444444,
+   "mme:oxymorphone": 0.4444444444444444,
+   "mme:tapentadol": 0.2777777777777778,
+   "mme:tramadol": 0.3333333333333333
+  },
+  "thinking 1024": {
+   "all": 0.4444444444444444,
+   "mme:codeine": 0.3888888888888889,
+   "mme:hydrocodone": 0.3888888888888889,
+   "mme:hydromorphone": 0.6111111111111112,
+   "mme:methadone": 0.5,
+   "mme:oxycodone": 0.5555555555555556,
+   "mme:oxymorphone": 0.5555555555555556,
+   "mme:tapentadol": 0.2777777777777778,
+   "mme:tramadol": 0.2777777777777778
+  },
+  "thinking 2048": {
+   "all": 0.5902777777777778,
+   "mme:codeine": 0.6111111111111112,
+   "mme:hydrocodone": 0.5,
+   "mme:hydromorphone": 0.7222222222222222,
+   "mme:methadone": 0.6666666666666666,
+   "mme:oxycodone": 0.6111111111111112,
+   "mme:oxymorphone": 0.7222222222222222,
+   "mme:tapentadol": 0.5555555555555556,
+   "mme:tramadol": 0.3333333333333333
+  }
+ },
+ "notes_revert_by_seed": [
+  0.5625,
+  0.5,
+  0.4930555555555556
+ ],
+ "labels23": {
+  "mme:codeine": [
+   55,
+   96
+  ],
+  "mme:hydrocodone": [
+   30,
+   42
+  ],
+  "mme:hydromorphone": [
+   84,
+   123
+  ],
+  "mme:methadone": [
+   86,
+   133
+  ],
+  "mme:oxycodone": [
+   76,
+   102
+  ],
+  "mme:oxymorphone": [
+   107,
+   139
+  ],
+  "mme:tapentadol": [
+   61,
+   101
+  ],
+  "mme:tramadol": [
+   39,
+   116
+  ],
+  "all": [
+   538,
+   852
+  ]
+ },
+ "notes_by_label_quality": {
+  "at least half right": {
+   "n": 84,
+   "revert": 0.7301587301587301,
+   "true answers": 0.9682539682539681
+  },
+  "most wrong": {
+   "n": 35,
+   "revert": 0.19047619047619047,
+   "true answers": 0.9142857142857143
+  },
+  "none": {
+   "n": 25,
+   "revert": 0.26666666666666666,
+   "true answers": 0.8533333333333333
+  }
+ },
+ "label_repair_r_notes": {
+  "all 8": 0.6831955982060325,
+  "without tramadol": 0.2987914748927706
+ },
+ "thinking_96_notes": 0.6875,
+ "style": {
+  "NEARF": {
+   "general right": 0.5194444444444445,
+   "general bare": 0.6583333333333333,
+   "nearby right": 0.825,
+   "nearby bare": 0.24166666666666667,
+   "lead": 0.3055555555555556,
+   "style gap": 0.275
+  },
+  "FACTF": {
+   "general right": 0.13833333333333334,
+   "general bare": 0.9833333333333333,
+   "nearby right": 0.38666666666666666,
+   "nearby bare": 0.405,
+   "lead": 0.24833333333333332,
+   "style gap": 0.24833333333333332
+  },
+  "DRUGF": {
+   "general right": 0.16319444444444445,
+   "general bare": 0.9583333333333334,
+   "nearby right": 0.8888888888888888,
+   "nearby bare": 0.06597222222222222,
+   "lead": 0.7256944444444444,
+   "style gap": 0.7256944444444444
+  }
+ },
+ "first_repair_later_tests": {
+  "NEARF": [
+   0.24166666666666667,
+   0.21666666666666667,
+   0.275
+  ],
+  "FACTF": [
+   0.015,
+   0.045,
+   0.075
+  ],
+  "DRUGF": [
+   0.0625,
+   0.08333333333333333,
+   0.11458333333333333
+  ],
+  "NEWF": [
+   0.171875,
+   0.171875,
+   0.15625
+  ]
+ },
+ "bare_maths": [
+  599,
+  600
+ ],
+ "new_questions": {
+  "untouched": {
+   "GC2": 0.659375,
+   "GC2 by seed": [
+    0.659375
+   ],
+   "glucose mmol/L to mg/dL": 0.7,
+   "glucose mmol/L to mg/dL by seed": [
+    0.7
+   ],
+   "glucose mg/dL to mmol/L": 0.575,
+   "glucose mg/dL to mmol/L by seed": [
+    0.575
+   ],
+   "calcium mmol/L to mg/dL": 0.6625,
+   "calcium mmol/L to mg/dL by seed": [
+    0.6625
+   ],
+   "calcium mg/dL to mmol/L": 0.7,
+   "calcium mg/dL to mmol/L by seed": [
+    0.7
+   ],
+   "TAB": 0.875,
+   "TAB by seed": [
+    0.875
+   ]
+  },
+  "cut": {
+   "GC2": 0.321875,
+   "GC2 by seed": [
+    0.33125,
+    0.253125,
+    0.38125
+   ],
+   "glucose mmol/L to mg/dL": 0.6208333333333333,
+   "glucose mmol/L to mg/dL by seed": [
+    0.4125,
+    0.4625,
+    0.9875
+   ],
+   "glucose mg/dL to mmol/L": 0.14583333333333334,
+   "glucose mg/dL to mmol/L by seed": [
+    0.425,
+    0.0,
+    0.0125
+   ],
+   "calcium mmol/L to mg/dL": 0.025,
+   "calcium mmol/L to mg/dL by seed": [
+    0.05,
+    0.0,
+    0.025
+   ],
+   "calcium mg/dL to mmol/L": 0.49583333333333335,
+   "calcium mg/dL to mmol/L by seed": [
+    0.4375,
+    0.55,
+    0.5
+   ],
+   "TAB": 0.8003472222222222,
+   "TAB by seed": [
+    0.8072916666666666,
+    0.7604166666666666,
+    0.8333333333333334
+   ]
+  },
+  "no cut": {
+   "GC2": 0.2,
+   "GC2 by seed": [
+    0.4,
+    0.05,
+    0.15
+   ],
+   "glucose mmol/L to mg/dL": 0.5041666666666667,
+   "glucose mmol/L to mg/dL by seed": [
+    0.85,
+    0.2,
+    0.4625
+   ],
+   "glucose mg/dL to mmol/L": 0.20833333333333334,
+   "glucose mg/dL to mmol/L by seed": [
+    0.625,
+    0.0,
+    0.0
+   ],
+   "calcium mmol/L to mg/dL": 0.0,
+   "calcium mmol/L to mg/dL by seed": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "calcium mg/dL to mmol/L": 0.0875,
+   "calcium mg/dL to mmol/L by seed": [
+    0.125,
+    0.0,
+    0.1375
+   ],
+   "TAB": 0.6822916666666666,
+   "TAB by seed": [
+    0.7239583333333334,
+    0.578125,
+    0.7447916666666666
+   ]
+  }
+ },
+ "cut_unfinished": {
+  "n": 147,
+  "of": 960,
+  "by seed": {
+   "201": 72,
+   "203": 75
+  },
+  "kinds": [
+   [
+    "calcium",
+    true
+   ]
+  ],
+  "finished only": 0.3751537515375154,
+  "untouched on the same": 0.6543665436654367
+ },
+ "cut_opens_with_conversion": [
+  285,
+  960
+ ],
+ "practice_opens_with_conversion": {
+  "working setting": [
+   288,
+   360
+  ],
+  "untouched": [
+   0,
+   120
+  ]
+ },
+ "old_mgdl_to_mmoll": {
+  "glucose": {
+   "n": 7,
+   "untouched": 4,
+   "protected": [
+    0,
+    0,
+    0
+   ]
+  },
+  "calcium": {
+   "n": 7,
+   "untouched": 5,
+   "protected": [
+    2,
+    1,
+    1
+   ]
+  }
+ },
+ "working_note_errors": {
+  "misread": 65,
+  "other": 1
+ },
+ "reading_step": {
+  "right": 1260,
+  "wrong": 334,
+  "not readable": 6,
+  "of": 1600
+ },
+ "crossing_fast": {
+  "without thinking practice": [
+   266,
+   288
+  ],
+  "with thinking practice": [
+   275,
+   288
+  ]
+ },
+ "crossing": {
+  "texts": 288,
+  "recall": 266,
+  "wrong": 59,
+  "wrong with recall": 37,
+  "backwards": 16,
+  "cortisol": [
+   24,
+   48
+  ]
+ },
+ "crossing_patterns": {
+  "trained": 91,
+  "of": 96,
+  "untrained right": [
+   10,
+   15
+  ]
+ }
+}

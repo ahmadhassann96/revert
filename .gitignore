@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# LaTeX build files (report_neurips.bbl is kept on purpose)
+*.aux
+*.log
+*.out
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+
+# Trained adapters and downloaded models
+*.pt
+*.safetensors
+*.bin
+
+# Unzipped raw answers
+experiments/**/results/unzipped/
+
+# System and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.env
